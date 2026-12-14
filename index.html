@@ -7481,28 +7481,28 @@
       <div class="input-row" style="margin-bottom: 0 !important;">
         <div class="input-col">
           <label class="form-label">寄件</label>
-          <input type="text" id="memMailSender" class="login-input" value="Namis 妍之馨會員中心" placeholder="請輸入發送人顯示名稱">
+          <input type="text" id="memMailSender" class="login-input" value="Namis 妍之馨會員中心" placeholder="請填寫寄件人名稱">
         </div>
       </div>
 
       <div class="input-row" style="margin-bottom: 0 !important;">
         <div class="input-col">
           <label class="form-label">收件</label>
-          <input type="email" id="memMailRecipient" class="login-input" placeholder="請輸入申請人收件電子信箱">
+          <input type="email" id="memMailRecipient" class="login-input" placeholder="請填寫收件電子信箱">
         </div>
       </div>
 
       <div class="input-row" style="margin-bottom: 0 !important;">
         <div class="input-col">
           <label class="form-label">主旨</label>
-          <input type="text" id="memMailSubject" class="login-input" placeholder="請輸入補件通知信件主旨">
+          <input type="text" id="memMailSubject" class="login-input" placeholder="請填寫通知信件主旨">
         </div>
       </div>
 
       <div class="input-row" style="margin-bottom: 0 !important;">
         <div class="input-col">
           <label class="form-label">內容</label>
-          <textarea id="memMailBody" class="login-input" style="height: 240px; resize: vertical;" placeholder="請點選右上角星芒圖示自動偵測缺漏或輸入補件說明"></textarea>
+          <textarea id="memMailBody" class="login-input" style="height: 240px; resize: vertical;" placeholder="請輸入信件內容或點選右上角自動偵測"></textarea>
         </div>
       </div>
     </div>
@@ -7511,7 +7511,7 @@
       <button type="button" class="icon-btn" onclick="toggleMemSupplementMailPanel(false)" title="取消關閉">
         <i class="ph ph-x" style="font-size: 20px;"></i>
       </button>
-      <button type="button" class="action-btn-primary" id="btnSendSupplementMail" onclick="submitSendSupplementMail()" title="寄出補件通知信並轉為補件中" style="width: 44px; height: 44px; margin-top: 0; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <button type="button" class="action-btn-primary" id="btnSendSupplementMail" onclick="submitSendSupplementMail()" title="儲存資料並寄出通知信" style="width: 44px; height: 44px; margin-top: 0; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
         <i class="ph ph-paper-plane-tilt" style="font-size: 20px;"></i>
       </button>
     </div>
@@ -16876,7 +16876,7 @@
       // 6. 總部專屬：展開經銷商全部註冊資料與證照審核更新區
       populateHqDistAuditSection(item, isHQUser && isDistMember, canEditTab3);
 
-      // 7. 總部專屬：寄發補件通知信按鈕（僅總部人員且具備編輯權限才顯示）
+      // 7. 總部專屬：寄發通知信按鈕（僅總部人員且具備編輯權限才顯示）
       const btnOpenMail = document.getElementById('btnOpenMemSupplementMail');
       const mailPanel = document.getElementById('memSupplementMailPanel');
       if (mailPanel) mailPanel.classList.remove('active');
@@ -16887,9 +16887,13 @@
           const recipientEl = document.getElementById('memMailRecipient');
           const subjectEl = document.getElementById('memMailSubject');
           const bodyEl = document.getElementById('memMailBody');
-          if (senderEl && !senderEl.value.trim()) senderEl.value = 'Namis 妍之馨會員中心';
+          if (senderEl && (!senderEl.value.trim() || senderEl.value === '妍之馨 Namis')) {
+            senderEl.value = 'Namis 妍之馨會員中心';
+          }
           if (recipientEl) recipientEl.value = item.email || '';
-          if (subjectEl) subjectEl.value = `【妍之馨生技】經銷商資格審核補件與資料確認通知（申請編號：${item.memberId || ''}）`;
+          if (subjectEl) {
+            subjectEl.value = `經銷申請資料確認 - ${item.memberName || '夥伴'}（${item.memberId || ''}）`;
+          }
           if (bodyEl) bodyEl.value = '';
         } else {
           btnOpenMail.style.display = 'none';
@@ -17539,15 +17543,93 @@
     }
   }
 
-  // 卡片底部 Email Icon：開啟懸浮視窗填寫 Email，點擊右上角星星 Icon 才執行 AI 智慧審查
+  function collectCurrentMemberAuditFormData() {
+    const rowId = Number(document.getElementById('editMemRowId')?.value || 0);
+    const existingItem = (memberCache || []).find(function(x) { return Number(x._rowId) === rowId; }) || {};
+    const memberType = document.getElementById('memType')?.value || existingItem.memberType || '經銷會員';
+    const statusVal = document.getElementById('memStatus')?.value || existingItem.status || '審核中';
+    const expiryVal = (document.getElementById('memExpiryDate')?.value || '').trim();
+    const isHqAuditVisible = Boolean(rowId && isHeadquartersUser() && document.getElementById('hqDistAuditFieldsSlot')?.style.display !== 'none');
+
+    const data = {
+      _rowId: rowId,
+      memberId: (document.getElementById('memId')?.value || existingItem.memberId || '').trim(),
+      memberType: memberType,
+      memberName: (document.getElementById('memName')?.value || existingItem.memberName || '').trim(),
+      phone: (document.getElementById('memPhone')?.value || existingItem.phone || '').trim(),
+      lineId: (document.getElementById('memLineId')?.value || existingItem.lineId || existingItem.referrerId || '').trim(),
+      referrerId: (document.getElementById('memLineId')?.value || existingItem.lineId || existingItem.referrerId || '').trim(),
+      email: (document.getElementById('memEmail')?.value || existingItem.email || '').trim(),
+      birthday: (document.getElementById('memBirthday')?.value || existingItem.birthday || '').trim(),
+      registerTime: (document.getElementById('memRegTime')?.value || existingItem.registerTime || '').trim(),
+      distExpiry: expiryVal,
+      status: statusVal
+    };
+
+    if (isHqAuditVisible) {
+      data.identityType = (document.getElementById('hqAuditIdentityType')?.value || '個人').trim();
+      data.idOrPassportNumber = (document.getElementById('hqAuditIdOrPassport')?.value || '').trim().toUpperCase();
+      data.address = (document.getElementById('hqAuditAddress')?.value || '').trim();
+      data.companyTitle = (document.getElementById('hqAuditCompanyTitle')?.value || '').trim();
+      data.companyTaxId = (document.getElementById('hqAuditCompanyTaxId')?.value || '').trim();
+      data.companyOwner = (document.getElementById('hqAuditCompanyOwner')?.value || '').trim();
+      data.bankCode = formatBankCodeForSheetUI((document.getElementById('hqAuditBankCode')?.value || '').trim());
+      data.bankAccount = formatBankAccountForSheetUI((document.getElementById('hqAuditBankAccount')?.value || '').trim());
+      data.firstPurchaseAmount = (document.getElementById('hqAuditFirstPurchaseAmt')?.value || '300000').trim();
+      data.isThresholdMet = (document.getElementById('hqAuditThresholdMet')?.value || '是').trim();
+      data.idCardImages = hqAuditIdCardWorkingArray || [];
+      data.licenseImages = hqAuditLicenseWorkingArray || [];
+      data.bankImages = hqAuditBankWorkingArray || [];
+      data.companySealImages = hqAuditSealWorkingArray || [];
+      data.photoImages = hqAuditPhotoWorkingArray || [];
+    } else {
+      data.identityType = existingItem.identityType || '個人';
+      data.companyTitle = existingItem.companyTitle || '';
+      data.companyTaxId = existingItem.companyTaxId || '';
+    }
+    return data;
+  }
+
+  // 卡片底部 Email Icon：依目前狀態自動分流帶入「資格開通恭喜信」或「資料確認補件信」
   function openEmailComposeModal() {
     if (!isHeadquartersUser() || !canEditTab('tab3')) return;
+    const liveData = collectCurrentMemberAuditFormData();
+    const curStatus = String(liveData.status || '').trim();
+
+    if (curStatus === '有效') {
+      openDistributorWelcomeMailModal(liveData);
+      return;
+    }
+
     activeMailModalMode = 'supplement';
     const titleSpan = document.querySelector('#memSupplementMailPanel .supplement-mail-header span');
     const starBtn = document.getElementById('btnAiDetectSupplement');
+    const senderEl = document.getElementById('memMailSender');
+    const recipientEl = document.getElementById('memMailRecipient');
+    const subjectEl = document.getElementById('memMailSubject');
+    const bodyEl = document.getElementById('memMailBody');
+
     if (titleSpan) titleSpan.textContent = '補件通知信件';
     if (starBtn) starBtn.style.display = 'inline-flex';
+    if (senderEl && (!senderEl.value.trim() || senderEl.value === '妍之馨 Namis')) {
+      senderEl.value = 'Namis 妍之馨會員中心';
+    }
+    if (recipientEl) recipientEl.value = liveData.email || '';
+    if (subjectEl) {
+      subjectEl.value = `經銷申請資料確認 - ${liveData.memberName || '夥伴'}（${liveData.memberId || ''}）`;
+    }
+
+    const prevBody = bodyEl ? String(bodyEl.value || '').trim() : '';
+    const wasWelcomeBody = prevBody.includes('經銷權限現已開通啟用') || prevBody.includes('正式通過');
+    if (bodyEl && (!prevBody || wasWelcomeBody)) {
+      bodyEl.value = '';
+    }
+
     toggleMemSupplementMailPanel(true);
+
+    if (bodyEl && !bodyEl.value.trim()) {
+      runAiDetectDistributorSupplement();
+    }
   }
 
   // 追溯所有上線推薦人階層（一代、二代、三代...完整列出推薦人編號與姓名）
@@ -17584,14 +17666,14 @@
     return lines.join('\n');
   }
 
-  // 當總部將經銷商由「審核中／補件中」改為「有效」並儲存後，自動跳轉開啟恭喜加入通知信視窗
+  // 狀態切換為「有效」並開啟信封或儲存後，帶入防垃圾信過濾之資格開通恭喜信
   function openDistributorWelcomeMailModal(memberObj) {
     if (!isHeadquartersUser() || !canEditTab('tab3') || !memberObj) return;
     activeMailModalMode = 'welcome';
 
     const titleSpan = document.querySelector('#memSupplementMailPanel .supplement-mail-header span');
     const starBtn = document.getElementById('btnAiDetectSupplement');
-    if (titleSpan) titleSpan.textContent = '經銷商資格開通通知信';
+    if (titleSpan) titleSpan.textContent = '資格開通通知信';
     if (starBtn) starBtn.style.display = 'none';
 
     const senderEl = document.getElementById('memMailSender');
@@ -17600,7 +17682,7 @@
     const bodyEl = document.getElementById('memMailBody');
 
     const distId = String(memberObj.memberId || '').trim();
-    const distName = String(memberObj.memberName || '經銷夥伴').trim();
+    const distName = String(memberObj.memberName || '夥伴').trim();
     const distEmail = String(memberObj.email || '').trim();
     const distPhone = String(memberObj.phone || '').trim();
     const identityStr = String(memberObj.identityType || '個人').trim();
@@ -17614,37 +17696,33 @@
 
     const referrerChainText = buildFullReferrerHierarchyText(memberObj);
 
-    const loginGuideText = isCompany
-      ? `1. 登入身分請選擇：「公司申請登入（統編＋信箱）」\n2. 統編欄位請輸入公司統一編號：${compTaxId || '您申請時填寫之 8 碼統編'}\n3. 信箱欄位請輸入註冊電子信箱：${distEmail}\n（無需驗證碼，填寫完成即可直接登入系統）`
-      : `1. 登入身分請選擇：「個人申請登入（手機＋信箱）」\n2. 手機欄位請輸入註冊手機號碼：${distPhone || '您申請時填寫之手機號碼'}\n3. 信箱欄位請輸入註冊電子信箱：${distEmail}\n（無需驗證碼，填寫完成即可直接登入系統）`;
+    const loginCredentialHint = isCompany
+      ? `公司統一編號（${compTaxId || '申請時填寫之 8 碼統編'}）與電子信箱（${distEmail}）`
+      : `手機號碼（${distPhone || '申請時填寫之手機號碼'}）與電子信箱（${distEmail}）`;
 
     if (senderEl) senderEl.value = 'Namis 妍之馨會員中心';
     if (recipientEl) recipientEl.value = distEmail;
     if (subjectEl) {
-      subjectEl.value = `【妍之馨生技】恭喜正式成為妍之馨合格經銷商！（經銷編號：${distId}）`;
+      subjectEl.value = `經銷資格開通確認 - ${distName}（${distId}）`;
     }
     if (bodyEl) {
-      bodyEl.value = `親愛的 ${distName} 您好：
+      bodyEl.value = `${distName} 您好，
 
-誠摯恭喜您通過總部資格審核，正式成為「妍之馨生技」授權合格經銷夥伴！歡迎您加入我們的事業團隊，攜手共創美好佳績。
+恭喜您已正式通過「妍之馨生技」經銷商資格審核（經銷編號：${distId}），您的經銷權限現已開通啟用。
 
-【您的經銷商專屬檔案資訊】
+您的核准檔案資訊：
 · 經銷商編號：${distId}
 · 核准經銷身分：${identityDesc}
-· 帳號狀態：有效（已正式開通全系統功能）
+· 帳號狀態：有效（已開通完整系統功能）
 
-【您的推薦人組織體系編號】
+推薦組織體系資訊：
 ${referrerChainText}
 
-【經銷商營運系統登入操作說明】
-請點擊下方專屬系統連結進入後台登入頁面：
-https://namisshiny.github.io/backer/
+您現在可以隨時前往營運系統（namisshiny.github.io/backer），使用登記的${loginCredentialHint}登入後台，開始管理經銷業務、會員資料與訂貨作業。
 
-${loginGuideText}
+若在系統操作或業務推展上有任何需要協助的地方，歡迎直接回覆此封信件，或於上班時間撥打 (04) 2389-0299 與我們聯繫。
 
-登入後即可開啟進貨、上架、會員、訂單、物流、營運總覽與經銷組織獎金戰報等完整功能。若在系統操作或業務推展上有任何疑問，歡迎隨時致電妍之馨總部服務專線：(04) 2389-0299，我們將竭誠為您服務！
-
-妍之馨生技有限公司 營運總部 敬上`;
+Namis 妍之馨會員中心 敬上`;
     }
 
     toggleMemSupplementMailPanel(true);
@@ -17657,16 +17735,20 @@ ${loginGuideText}
     const bodyEl = document.getElementById('memMailBody');
     const subjectEl = document.getElementById('memMailSubject');
     const session = getActiveDistributorSession() || {};
+    const liveFormData = collectCurrentMemberAuditFormData();
 
     if (btn) {
       btn.disabled = true;
       btn.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="font-size: 18px;"></i>';
     }
-    if (bodyEl) bodyEl.value = 'AI 正在檢視註冊資料缺漏並交叉比對證件與存摺圖片，請稍候...';
+    if (bodyEl) bodyEl.value = '正在核對目前填寫資料與證件存摺影像，請稍候...';
 
     try {
       const res = await apiCall('aiAuditDistributorSupplement', {
         _rowId: Number(rowId),
+        mailMode: activeMailModalMode,
+        currentStatus: liveFormData.status,
+        formData: liveFormData,
         operatorId: session.memberId || '',
         operatorName: session.memberName || ''
       });
@@ -17674,13 +17756,13 @@ ${loginGuideText}
         if (subjectEl && res.data.subject) subjectEl.value = res.data.subject;
         if (bodyEl && res.data.body) bodyEl.value = res.data.body;
         const cnt = Number(res.data.missingCount || 0);
-        showToast(cnt > 0 ? `AI 偵測完成，共發現 ${cnt} 項待補件或需核對項目` : 'AI 偵測完成，資料已填入專業通知範本');
+        showToast(cnt > 0 ? `檢測完成，共發現 ${cnt} 項待補件或需核對項目` : '檢測完成，已帶入最新資料確認信內容');
       } else {
         throw new Error((res && res.data && res.data.message) || '偵測失敗');
       }
     } catch (e) {
       if (bodyEl) bodyEl.value = '';
-      showToast('AI 偵測發生異常：' + (e.message || e));
+      showToast('資料檢測發生異常：' + (e.message || e));
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -17708,6 +17790,67 @@ ${loginGuideText}
       return;
     }
 
+    const liveFormData = collectCurrentMemberAuditFormData();
+    const isWelcome = (activeMailModalMode === 'welcome' || liveFormData.status === '有效');
+    const nextSt = isWelcome ? '有效' : '補件中';
+
+    if (isWelcome && !liveFormData.distExpiry && isHeadquartersUser()) {
+      liveFormData.distExpiry = getOneYearLaterSlashDate(new Date());
+    }
+    liveFormData.status = nextSt;
+
+    const backupCache = JSON.parse(JSON.stringify(memberCache || []));
+    const idx = (memberCache || []).findIndex(function(x) { return Number(x._rowId) === Number(rowId); });
+    const d = new Date();
+    const pad = function(n) { return String(n).padStart(2, '0'); };
+    const nowStr = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    const optimisticLogHeader = `[${nowStr} | ${session.memberId || 'TW-NAMIS'}_${session.memberName || '總部管理員'}]`;
+    const optimisticLogLine = isWelcome
+      ? `· 狀態確認：有效\n· 寄發經銷商資格開通確認信（寄件人：${senderName} → ${recipientEmail}）`
+      : `· 狀態變更：${(idx !== -1 ? memberCache[idx].status : '審核中')} → 補件中\n· 寄發資料確認與補件通知信（寄件人：${senderName} → ${recipientEmail}）`;
+
+    // 0ms 樂觀 UI：立即套用所有前端編輯內容、更新狀態為「補件中」或「有效」、關閉彈窗與表單並重繪清單
+    if (idx !== -1) {
+      const prevLog = String(memberCache[idx].memLog || '').trim();
+      const mergedLog = prevLog ? `${prevLog}\n\n${optimisticLogHeader}\n${optimisticLogLine}` : `${optimisticLogHeader}\n${optimisticLogLine}`;
+      memberCache[idx] = Object.assign({}, memberCache[idx], {
+        memberName: liveFormData.memberName,
+        phone: liveFormData.phone,
+        email: liveFormData.email,
+        birthday: liveFormData.birthday,
+        distExpiry: liveFormData.distExpiry || memberCache[idx].distExpiry,
+        status: nextSt,
+        identityType: liveFormData.identityType,
+        idOrPassportNumber: liveFormData.idOrPassportNumber,
+        address: liveFormData.address,
+        companyTitle: liveFormData.companyTitle,
+        companyTaxId: liveFormData.companyTaxId,
+        companyOwner: liveFormData.companyOwner,
+        bankCode: liveFormData.bankCode,
+        bankAccount: liveFormData.bankAccount,
+        thresholdNote: liveFormData.firstPurchaseAmount !== undefined
+          ? `首購金額: ${Number(liveFormData.firstPurchaseAmount) || 0} | 達標: ${liveFormData.isThresholdMet || '是'}`
+          : memberCache[idx].thresholdNote,
+        memLog: mergedLog
+      });
+    }
+
+    const statusSel = document.getElementById('memStatus');
+    if (statusSel) statusSel.value = nextSt;
+
+    globalSyncMutationLockUntil = Date.now() + 8000;
+    lastMemVersionToken = '';
+
+    toggleMemSupplementMailPanel(false);
+    closeForm('mem');
+    renderMemberList();
+    if (typeof saveAppBootstrapSnapshot === 'function') {
+      saveAppBootstrapSnapshot();
+    }
+    showToast(isWelcome
+      ? '已儲存最新資料並寄出資格開通確認信（同步試算表中...）'
+      : '已儲存最新資料並寄出補件信，狀態已轉為「補件中」（同步試算表中...）');
+
     if (btn) {
       btn.disabled = true;
       btn.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="font-size: 20px;"></i>';
@@ -17716,31 +17859,47 @@ ${loginGuideText}
     try {
       const res = await apiCall('sendDistributorSupplementEmail', {
         _rowId: Number(rowId),
-        mailMode: activeMailModalMode,
+        mailMode: isWelcome ? 'welcome' : 'supplement',
         senderName: senderName,
         recipientEmail: recipientEmail,
         subject: subject,
         body: bodyText,
         operatorId: session.memberId || '',
-        operatorName: session.memberName || ''
+        operatorName: session.memberName || '',
+        formData: liveFormData
       });
       if (res && res.status === 'success') {
-        const nextSt = (res.data && res.data.status) || (activeMailModalMode === 'welcome' ? '有效' : '補件中');
-        const idx = memberCache.findIndex(x => Number(x._rowId) === Number(rowId));
-        if (idx !== -1) {
-          memberCache[idx].status = nextSt;
-          if (res.data && res.data.memLog) memberCache[idx].memLog = res.data.memLog;
+        const resData = res.data || {};
+        const targetIdx = (memberCache || []).findIndex(function(x) { return Number(x._rowId) === Number(rowId); });
+        if (targetIdx !== -1) {
+          if (resData.status) memberCache[targetIdx].status = resData.status;
+          if (resData.distExpiry) memberCache[targetIdx].distExpiry = resData.distExpiry;
+          if (resData.memLog) memberCache[targetIdx].memLog = resData.memLog;
+          if (resData.idCardUrls !== undefined) memberCache[targetIdx].idCardUrls = resData.idCardUrls;
+          if (resData.licenseUrls !== undefined) memberCache[targetIdx].licenseUrls = resData.licenseUrls;
+          if (resData.bankUrl !== undefined) {
+            memberCache[targetIdx].bankUrl = resData.bankUrl;
+            memberCache[targetIdx].bankPhotoUrls = resData.bankUrl;
+          }
+          if (resData.photoUrls !== undefined) memberCache[targetIdx].photoUrls = resData.photoUrls;
+          if (resData.companySealUrls !== undefined) memberCache[targetIdx].companySealUrls = resData.companySealUrls;
         }
-        const statusSel = document.getElementById('memStatus');
-        if (statusSel) statusSel.value = nextSt;
-        toggleMemSupplementMailPanel(false);
-        renderMemberList();
-        showToast(res.data?.message || '通知信已成功寄出');
+        globalSyncMutationLockUntil = Date.now() + 5000;
+        lastMemVersionToken = '';
+        if (!isAnyEditorFormCurrentlyOpen()) {
+          renderMemberList();
+        }
+        if (typeof saveAppBootstrapSnapshot === 'function') {
+          saveAppBootstrapSnapshot();
+        }
+        showToast(resData.message || '試算表同步與信件寄送完成！');
       } else {
-        throw new Error((res && res.data && res.data.message) || '發送失敗');
+        throw new Error((res && res.data && res.data.message) || '發送與同步失敗');
       }
     } catch (e) {
-      showToast('發送補件信失敗：' + (e.message || e));
+      memberCache = backupCache;
+      renderMemberList();
+      showToast('發送失敗已還原：' + (e.message || e));
     } finally {
       if (btn) {
         btn.disabled = false;
