@@ -27075,7 +27075,7 @@ Namis 妍之馨會員中心 敬上`;
             </div>
 
             <!-- 中間：獎金來源細項表格（本頁最多 10 筆） -->
-            <div style="border:1px solid #0F172A; border-radius:6px; overflow:hidden; margin-bottom:6px;">
+            <div style="border:1px solid #0F172A; border-radius:6px; overflow:hidden; margin-bottom:0;">
               <div style="background:#0F172A; color:#FFFFFF; padding:3.5px 8px; font-size:10px; font-weight:800; display:flex; justify-content:space-between;">
                 <span>獎金來源細項明細（每頁最多 10 筆）</span>
                 <span style="font-family:monospace;">共 ${ledger.rows.length} 筆 · 本頁第 ${pageNum}/${distTotalPages} 頁</span>
@@ -27097,16 +27097,16 @@ Namis 妍之馨會員中心 敬上`;
                 </tbody>
               </table>
             </div>
-          </div>
 
-          <!-- 下方：撥款銀行帳戶資訊與存摺圖片（每頁底部皆完整顯示） -->
-          <div style="border:1px solid #CBD5E1; border-radius:6px; padding:6px 9px; background:#FAFBFD; margin-top:auto;">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-family:monospace; border-bottom:1px dashed #CBD5E1; padding-bottom:4px; margin-bottom:5px;">
-              <strong style="font-family:inherit; font-size:11px; color:#0F172A;">撥款銀行帳戶資訊</strong>
-              <span>銀行代碼：<strong style="color:#0F172A;">${m.bankCode || '-'}</strong> ｜ 銀行帳號：<strong style="color:#0F172A;">${m.bankAccount || '-'}</strong></span>
-            </div>
-            <div>
-              ${bankImgsHtml}
+            <!-- 撥款銀行帳戶資訊與存摺圖片（緊隨明細表格下方，維持 14px 呼吸間距） -->
+            <div style="border:1px solid #CBD5E1; border-radius:6px; padding:8px 10px; background:#FAFBFD; margin-top:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-family:monospace; border-bottom:1px dashed #CBD5E1; padding-bottom:5px; margin-bottom:6px;">
+                <strong style="font-family:inherit; font-size:11px; color:#0F172A;">撥款銀行帳戶資訊</strong>
+                <span>銀行代碼：<strong style="color:#0F172A;">${m.bankCode || '-'}</strong> ｜ 銀行帳號：<strong style="color:#0F172A;">${m.bankAccount || '-'}</strong></span>
+              </div>
+              <div>
+                ${bankImgsHtml}
+              </div>
             </div>
           </div>
 
