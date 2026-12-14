@@ -7481,7 +7481,7 @@
       <div class="input-row" style="margin-bottom: 0 !important;">
         <div class="input-col">
           <label class="form-label">寄件</label>
-          <input type="text" id="memMailSender" class="login-input" value="妍之馨Namis" placeholder="請輸入發送人顯示名稱">
+          <input type="text" id="memMailSender" class="login-input" value="Namis 妍之馨會員中心" placeholder="請輸入發送人顯示名稱">
         </div>
       </div>
 
@@ -16887,7 +16887,7 @@
           const recipientEl = document.getElementById('memMailRecipient');
           const subjectEl = document.getElementById('memMailSubject');
           const bodyEl = document.getElementById('memMailBody');
-          if (senderEl && !senderEl.value.trim()) senderEl.value = '妍之馨Namis';
+          if (senderEl && !senderEl.value.trim()) senderEl.value = 'Namis 妍之馨會員中心';
           if (recipientEl) recipientEl.value = item.email || '';
           if (subjectEl) subjectEl.value = `【妍之馨生技】經銷商資格審核補件與資料確認通知（申請編號：${item.memberId || ''}）`;
           if (bodyEl) bodyEl.value = '';
@@ -17618,7 +17618,7 @@
       ? `1. 登入身分請選擇：「公司申請登入（統編＋信箱）」\n2. 統編欄位請輸入公司統一編號：${compTaxId || '您申請時填寫之 8 碼統編'}\n3. 信箱欄位請輸入註冊電子信箱：${distEmail}\n（無需驗證碼，填寫完成即可直接登入系統）`
       : `1. 登入身分請選擇：「個人申請登入（手機＋信箱）」\n2. 手機欄位請輸入註冊手機號碼：${distPhone || '您申請時填寫之手機號碼'}\n3. 信箱欄位請輸入註冊電子信箱：${distEmail}\n（無需驗證碼，填寫完成即可直接登入系統）`;
 
-    if (senderEl) senderEl.value = '妍之馨Namis';
+    if (senderEl) senderEl.value = 'Namis 妍之馨會員中心';
     if (recipientEl) recipientEl.value = distEmail;
     if (subjectEl) {
       subjectEl.value = `【妍之馨生技】恭喜正式成為妍之馨合格經銷商！（經銷編號：${distId}）`;
@@ -17692,7 +17692,7 @@ ${loginGuideText}
   async function submitSendSupplementMail() {
     const rowId = document.getElementById('editMemRowId')?.value;
     if (!rowId) return;
-    const senderName = (document.getElementById('memMailSender')?.value || '妍之馨Namis').trim() || '妍之馨Namis';
+    const senderName = (document.getElementById('memMailSender')?.value || 'Namis 妍之馨會員中心').trim() || 'Namis 妍之馨會員中心';
     const recipientEmail = (document.getElementById('memMailRecipient')?.value || '').trim();
     const subject = (document.getElementById('memMailSubject')?.value || '').trim();
     const bodyText = (document.getElementById('memMailBody')?.value || '').trim();
