@@ -863,14 +863,15 @@
      
     .mobile-top-bar {
       display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 12px !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: center !important;
+      gap: 10px !important;
       position: sticky !important;
       top: 0 !important;
       z-index: 9998 !important;
-      height: 54px !important;
-      padding: 0 16px !important;
+      height: auto !important;
+      padding: 12px 16px !important;
       background: var(--card-bg) !important;
       border: 1.5px solid var(--accent-line) !important;
       border-radius: 10px !important;
@@ -879,6 +880,14 @@
       width: 100% !important;
       max-width: 100% !important;
       box-sizing: border-box !important;
+    }
+    .mobile-top-main-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      width: 100% !important;
+      min-width: 0 !important;
     }
     .mobile-top-left {
       display: flex !important;
@@ -894,6 +903,65 @@
       flex: 1 1 auto !important;
       min-width: 0 !important;
       max-width: calc(100% - 104px) !important;
+    }
+    @media (min-width: 769px) {
+      .mobile-hamburger-btn {
+        display: none !important;
+      }
+      .mobile-top-right {
+        max-width: calc(100% - 80px) !important;
+      }
+    }
+    .desktop-sub-nav {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      padding-top: 10px !important;
+      border-top: 1px solid var(--border-subtle) !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .desktop-tab-btn {
+      flex: 0 0 auto !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      padding: 0 12px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      color: var(--text-muted) !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      font-family: inherit !important;
+      border-radius: 8px !important;
+      display: inline-flex;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      cursor: pointer !important;
+      white-space: nowrap !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+    }
+    .desktop-tab-btn .material-symbols-outlined {
+      font-size: 18px !important;
+    }
+    .desktop-tab-btn:hover {
+      background: #F8FAFC !important;
+      color: var(--accent) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .desktop-tab-btn.active {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: rgba(44, 82, 130, 0.25) !important;
+    }
+    .desktop-tab-btn.tab-perm-hidden,
+    .desktop-tab-btn[style*="display: none"],
+    .desktop-tab-btn[style*="display:none"] {
+      display: none !important;
     }
     .dist-identity-pill-tag {
       display: inline-flex;
@@ -1086,10 +1154,18 @@
 
     @media (max-width: 768px) {
       .mobile-top-bar {
+        flex-direction: row !important;
+        align-items: center !important;
         height: 50px !important;
         padding: 0 10px !important;
         border-radius: 8px !important;
         gap: 8px !important;
+      }
+      .mobile-top-main-row {
+        gap: 8px !important;
+      }
+      .desktop-sub-nav {
+        display: none !important;
       }
       .mobile-top-left {
         gap: 8px !important;
@@ -4774,21 +4850,54 @@
 
     
     <div class="mobile-top-bar">
-      <div class="mobile-top-left">
-        <button type="button" class="mobile-hamburger-btn" onclick="toggleMobileNavDrawer()" aria-label="開啟功能選單" title="開啟功能選單">
-          <i class="ph ph-list" style="font-size: 22px;"></i>
-        </button>
-        <span id="mobileActiveTabLabel" class="mobile-active-tab-title">進貨</span>
+      <div class="mobile-top-main-row">
+        <div class="mobile-top-left">
+          <button type="button" class="mobile-hamburger-btn" onclick="toggleMobileNavDrawer()" aria-label="開啟功能選單" title="開啟功能選單">
+            <i class="ph ph-list" style="font-size: 22px;"></i>
+          </button>
+          <span id="mobileActiveTabLabel" class="mobile-active-tab-title">進貨</span>
+        </div>
+        <div class="mobile-top-right">
+          <button type="button" id="mobileCompanyDistSwitcher" class="company-dist-switcher-btn" style="display: none;" onclick="toggleCompanyDistDropdown(event, this)" aria-label="經銷商身分與編號" title="經銷商身分與編號">
+            <span class="company-dist-dot" id="mobileCompanyDistDot"></span>
+            <span class="dist-identity-pill-tag is-personal" id="mobileDistIdentityBadge"><i class="ph ph-user" style="font-size:12px;"></i> 個人</span>
+            <span class="company-dist-code-text" id="mobileCompanyDistCode">-</span>
+            <i class="ph ph-caret-down" id="mobileCompanyDistCaret" style="font-size: 13px; flex-shrink: 0;"></i>
+          </button>
+          <button type="button" class="mobile-logout-btn" onclick="logoutDistributorAction()" aria-label="登出系統" title="登出經銷商後台">
+            <i class="ph ph-sign-out" style="font-size: 20px;"></i>
+          </button>
+        </div>
       </div>
-      <div class="mobile-top-right">
-        <button type="button" id="mobileCompanyDistSwitcher" class="company-dist-switcher-btn" style="display: none;" onclick="toggleCompanyDistDropdown(event, this)" aria-label="經銷商身分與編號" title="經銷商身分與編號">
-          <span class="company-dist-dot" id="mobileCompanyDistDot"></span>
-          <span class="dist-identity-pill-tag is-personal" id="mobileDistIdentityBadge"><i class="ph ph-user" style="font-size:12px;"></i> 個人</span>
-          <span class="company-dist-code-text" id="mobileCompanyDistCode">-</span>
-          <i class="ph ph-caret-down" id="mobileCompanyDistCaret" style="font-size: 13px; flex-shrink: 0;"></i>
+
+      
+      <div class="desktop-sub-nav" id="desktopSubNav">
+        <button type="button" class="desktop-tab-btn active" data-tab="tab1" onclick="switchTab('tab1', this)">
+          <span class="material-symbols-outlined">inventory_2</span> 進貨
         </button>
-        <button type="button" class="mobile-logout-btn" onclick="logoutDistributorAction()" aria-label="登出系統" title="登出經銷商後台">
-          <i class="ph ph-sign-out" style="font-size: 20px;"></i>
+        <button type="button" class="desktop-tab-btn" data-tab="tab2" onclick="switchTab('tab2', this)">
+          <span class="material-symbols-outlined">storefront</span> 上架
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab3" onclick="switchTab('tab3', this)">
+          <span class="material-symbols-outlined">group</span> 會員
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab4" onclick="switchTab('tab4', this)" title="訂單管理">
+          <span class="material-symbols-outlined">receipt_long</span> 訂單
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab5" onclick="switchTab('tab5', this)" title="物流管理">
+          <i class="ph ph-truck" style="font-size: 17px;"></i> 物流
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab6" onclick="switchTab('tab6', this)" title="營運總覽儀表板">
+          <i class="ph ph-chart-line-up" style="font-size: 17px;"></i> 總覽
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab7" onclick="switchTab('tab7', this)" title="經銷商檔案與兩代組織圖">
+          <i class="ph ph-tree-structure" style="font-size: 17px;"></i> 經銷
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab8" id="desktopNavBtnTab8" style="display:none;" onclick="switchTab('tab8', this)" title="總部人員與分頁權限管理">
+          <i class="ph ph-shield-check" style="font-size: 17px;"></i> 權限
+        </button>
+        <button type="button" class="desktop-tab-btn" data-tab="tab9" id="desktopNavBtnTab9" style="display:none;" onclick="switchTab('tab9', this)" title="經銷商獎金撥款明細與核對">
+          <i class="ph ph-currency-circle-dollar" style="font-size: 17px;"></i> 撥款
         </button>
       </div>
     </div>
@@ -10700,15 +10809,16 @@
     const activeTabId = activeMatch ? activeMatch[1] : null;
 
     tabIds.forEach(function(tid) {
-      const btn = document.getElementById('navBtn' + tid.charAt(0).toUpperCase() + tid.slice(1))
-        || document.querySelector('.tab-btn[onclick*="\'' + tid + '\'"]');
       const perm = String(perms[tid] || 'none').trim().toLowerCase();
       const visible = (tid === 'tab8') ? (isHq && perm !== 'none') : (perm !== 'none');
+      const matchedBtns = document.querySelectorAll('.tab-btn[onclick*="\'' + tid + '\'"], .desktop-tab-btn[data-tab="' + tid + '"]');
 
-      if (btn) {
+      matchedBtns.forEach(function(btn) {
         btn.classList.toggle('tab-perm-hidden', !visible);
-        btn.style.setProperty('display', visible ? 'flex' : 'none', 'important');
-      }
+        const displayVal = visible ? (btn.classList.contains('desktop-tab-btn') ? 'inline-flex' : 'flex') : 'none';
+        btn.style.setProperty('display', displayVal, 'important');
+      });
+
       if (visible && !firstVisibleTab) firstVisibleTab = tid;
       if (visible && tid === activeTabId) activeTabStillVisible = true;
     });
@@ -11682,14 +11792,15 @@
     document.querySelectorAll('.tab-content').forEach(function(tab) {
       tab.classList.remove('active');
     });
-    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    document.querySelectorAll('.tab-btn, .desktop-tab-btn').forEach(function(btn) {
       btn.classList.remove('active');
     });
 
     const targetTab = document.getElementById(tabId);
     if (targetTab) targetTab.classList.add('active');
-    const resolvedBtn = clickedBtn || document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
-    if (resolvedBtn) resolvedBtn.classList.add('active');
+    document.querySelectorAll('.tab-btn[onclick*="\'' + tabId + '\'"], .desktop-tab-btn[data-tab="' + tabId + '"]').forEach(function(btn) {
+      btn.classList.add('active');
+    });
 
     const mobileLabel = document.getElementById('mobileActiveTabLabel');
     if (mobileLabel && TAB_LABELS_MAP[tabId]) {
