@@ -12517,6 +12517,18 @@
     return sorted;
   }
 
+  function maskHqActorInLogText(rawText) {
+    if (!rawText) return '';
+    const text = String(rawText);
+    if (typeof isHeadquartersUser === 'function' && isHeadquartersUser()) {
+      return text;
+    }
+    return text.replace(
+      /\b(?:TW-NAMIS(?:-[A-Z0-9]+)?|HQ|ADMIN)(?:_[^\s\]|)]+|\s*[\(（][^\)）\]]+[\)）]|\s+[^\s\]|()]+(?=\s*[\]|]))?/gi,
+      'Namis 妍之馨會員中心'
+    );
+  }
+
   function renderGenericLogBox(targetDomId, logString) {
     var logBox = document.getElementById(targetDomId);
     if (!logBox) return;
@@ -12533,7 +12545,7 @@
 
     for (var i = 0; i < sortedBlocks.length; i++) {
       var lines = sortedBlocks[i].trim().split('\n').filter(function(l) { return l.trim() !== ''; });
-      var header = lines[0] || '';
+      var header = maskHqActorInLogText(lines[0] || '');
       var items = lines.slice(1);
 
       var card = document.createElement('div');
@@ -12550,7 +12562,7 @@
       for (var j = 0; j < items.length; j++) {
         var itemEl = document.createElement('div');
         itemEl.className = 'log-entry-item';
-        itemEl.textContent = items[j];
+        itemEl.textContent = maskHqActorInLogText(items[j]);
         card.appendChild(itemEl);
       }
       logBox.appendChild(card);
@@ -14833,7 +14845,7 @@
       for (var j = 0; j < lines.length; j++) {
         var d = document.createElement('div');
         d.className = 'restock-history-entry';
-        d.textContent = lines[j];
+        d.textContent = maskHqActorInLogText(lines[j]);
         container.appendChild(d);
       }
     }
@@ -25460,12 +25472,12 @@ Namis 妍之馨會員中心 敬上`;
             .replace(/\bedit\b/g, '編輯');
         });
       return {
-        header,
+        header: maskHqActorInLogText(header),
         timeStr,
         timestampMs,
-        actor,
+        actor: maskHqActorInLogText(actor),
         isReadReceipt,
-        summary: summaryLines.join('；') || '會員資料已更新'
+        summary: maskHqActorInLogText(summaryLines.join('；') || '會員資料已更新')
       };
     }).filter(x => x.timestampMs > 0);
   }
@@ -25510,8 +25522,8 @@ Namis 妍之馨會員中心 敬上`;
           memberType: m.memberType || '一般會員',
           timeStr: latestUpdate.timeStr,
           timestampMs: latestUpdate.timestampMs,
-          actor: latestUpdate.actor || '系統紀錄',
-          summary: latestUpdate.summary
+          actor: maskHqActorInLogText(latestUpdate.actor || '系統紀錄'),
+          summary: maskHqActorInLogText(latestUpdate.summary)
         });
       }
     });
@@ -25535,7 +25547,7 @@ Namis 妍之馨會員中心 敬上`;
           memberName: ev.memberName || '已刪除會員',
           timeStr: ev.timeStr || '',
           timestampMs: Number(ev.timestampMs) || 0,
-          actor: ev.actor || '系統操作',
+          actor: maskHqActorInLogText(ev.actor || '系統操作'),
           summary: '該筆會員資料已被刪除'
         });
       }
@@ -27611,7 +27623,7 @@ Namis 妍之馨會員中心 敬上`;
         action,
         isCancel,
         period: periodMatch ? periodMatch[1] : '',
-        detail: rest
+        detail: maskHqActorInLogText(rest)
       });
     });
     return list.reverse(); 
