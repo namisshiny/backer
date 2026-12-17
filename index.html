@@ -8243,7 +8243,7 @@
       ? `<div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">${companySealImgs.map(s => `<img src="${s}" style="height:168px; max-width:270px; object-fit:contain;" alt="印鑑章/大小章">`).join('')}</div>`
       : '';
 
-    // 高清大圖槽位渲染器 (高度大幅擴增至 150px~160px，清晰瞭然)
+    
     const renderAttachmentSlot = (fileData, defaultLabel = "文件", forceLink = false) => {
       if (!fileData) {
         return `<div style="font-size:10px; color:#94A3B8; font-style:italic; padding:8px 0; text-align:center;">[ 尚未上傳 ${defaultLabel}，待核對補件 ]</div>`;
@@ -8290,9 +8290,9 @@
 
     window._pdfCountryDisplay = countryDisplayStr || '台灣 (Taiwan) (+886)';
 
-    // ============================================================
-    // Page 1：經銷商申請人登記資料大表 ＆ 共同恪遵聲明
-    // ============================================================
+    
+    
+    
     const page1Html = `
       <div class="contract-a4-sheet">
         <div>
@@ -8374,7 +8374,7 @@
       </div>
     `;
 
-    // ============================================================
+    
     
     
     const page2Html = `
@@ -8457,9 +8457,9 @@
       </div>
     `;
 
-    // ============================================================
-    // Page 3：第一章 總則 ＆ 第二章 會員資格與申請規範 (2-1 至 2-6)
-    // ============================================================
+    
+    
+    
     const page3Html = `
       <div class="contract-a4-sheet">
         <div>
@@ -8518,9 +8518,9 @@
       </div>
     `;
 
-    // ============================================================
-    // Page 4：第三章 經銷營運、銷售行為與權益限制 (3-1 至 3-6)
-    // ============================================================
+    
+    
+    
     const page4Html = `
       <div class="contract-a4-sheet">
         <div>
@@ -8569,9 +8569,9 @@
       </div>
     `;
 
-    // ============================================================
-    // Page 5：第三章 經銷營運、銷售行為與權益限制 (3-7 至 3-13，包含 3-11 完整 7 大項)
-    // ============================================================
+    
+    
+    
     const page5Html = `
       <div class="contract-a4-sheet">
         <div>
@@ -8624,9 +8624,9 @@
       </div>
     `;
 
-    // ============================================================
-    // Page 6：第四章 獎金與稅務 ＆ 第五章 經銷權變更與繼承 (4-1 至 5-4)
-    // ============================================================
+    
+    
+    
     const page6Html = `
       <div class="contract-a4-sheet">
         <div>
@@ -8680,9 +8680,9 @@
       </div>
     `;
 
-    // ============================================================
-    // Page 7：第六章 智財權 ＆ 第七章 瑕疵 ＆ 第八章 解釋權 ＆ 第九章 個資 ＋ 末頁簽署
-    // ============================================================
+    
+    
+    
     const page7Html = `
       <div class="contract-a4-sheet">
         <div>
@@ -9181,7 +9181,7 @@
   }
   let sendCodeCountdownTimer = null;
 
-  // ==========================================
+  
   
   
   function initCountryCodeDropdowns() {
@@ -9273,7 +9273,7 @@
       if (bankSection) bankSection.style.display = 'block';
       if (overseasNotice) overseasNotice.style.display = 'none';
 
-      // 台灣身分證：正面
+      
       if (badgeFront) badgeFront.innerText = isEn ? 'Front' : '正面';
       if (idFrontDesc) idFrontDesc.innerText = isEn ? 'National ID Front Photo (Original document only)' : '身分證正面照片 (限實體正本拍照)';
 
@@ -9555,7 +9555,7 @@
     </div>
   `;
 
-  // ==========================================
+  
   
   
   const I18N_CONTRACT_EN = `
@@ -10073,7 +10073,7 @@
     }
   }
 
-  // 免驗證碼直接登入（個人：手機+信箱 / 公司：統編+信箱）
+  
   async function verifyAndLoginAction() {
     const loginType = document.getElementById('loginIdentityType')?.value || 'personal';
     const email = (document.getElementById('loginEmail')?.value || '').trim();
@@ -10139,7 +10139,7 @@
           });
           localStorage.setItem('YCH_DISTRIBUTOR_SESSION', JSON.stringify(sessionObj));
 
-          // 清空上一位帳號的圖片工作陣列，避免跨帳號切換殘留
+          
           distSelfBankImagesWorkingArray = [];
           distSelfIdCardWorkingArray = [];
           distSelfLicenseWorkingArray = [];
@@ -12361,7 +12361,7 @@
       </div>
     `);
 
-    // 🌟 賈伯斯直覺分頁控制列
+    
     let paginationHtml = '';
     if (totalPages > 1) {
       let pageBtns = '';
@@ -12397,7 +12397,7 @@
     listContainer.innerHTML = cardsHtml + paginationHtml;
   }
 
-  // 直覺換頁函式 (切換時平滑微移至清單頂部)
+  
   function changeDashboardPage(newPage) {
     dashCurrentPage = newPage;
     renderDashboardOrderList();
@@ -12415,11 +12415,11 @@
     setTimeout(() => toast.classList.remove('show'), 3000);
   }
 
-  // ==========================================
-  // 進貨與上架欄位：試算表歷史輸入紀錄下拉式選單引擎
-  // ==========================================
+  
+  
+  
   const SUGGESTION_MAP = {
-    // 進貨表單 (Tab 1)
+    
     'invName': { field: 'productName', source: 'inv' },
     'invCategory': { field: 'category', source: 'inv' },
     'invType': { field: 'type', source: 'inv' },
@@ -12430,7 +12430,7 @@
     'invRecorder': { field: 'recorder', source: 'inv' },
     'restockRecorder': { field: 'recorder', source: 'inv' },
 
-    // 上架表單 (Tab 2) - 支援跨進貨與商城雙向歷史提取
+    
     'mallProductName': { field: 'productName', source: 'both' },
     'mallCategory': { field: 'category', source: 'both' },
     'mallType': { field: 'type', source: 'both' },
@@ -12535,7 +12535,7 @@
     if (dropdown) dropdown.style.display = 'none';
   }
 
-  // 監聽全域焦點、點擊與輸入事件，實現點一下即展開與智慧過濾
+  
   document.addEventListener('focusin', function(e) {
     if (e.target && SUGGESTION_MAP[e.target.id]) {
       showFieldSuggestions(e.target);
@@ -12557,9 +12557,9 @@
     }
   });
 
-  // 會員區與經銷頁展開區保持常駐閱讀，僅點擊收合標題列或儲存按鈕才收合
+  
   document.addEventListener('click', function(e) {
-    // 組織圖卡片點別處自動收合機制
+    
     if (typeof distExpandedNodes !== 'undefined' && distExpandedNodes.size > 0) {
       const clickedDistCard = e.target.closest && e.target.closest('.dist-node-card');
       if (!clickedDistCard) {
@@ -12568,7 +12568,7 @@
       }
     }
 
-    // 撥款頁卡片點別處自動收合機制
+    
     if (typeof tab9ExpandedIds !== 'undefined' && tab9ExpandedIds.size > 0) {
       const clickedTab9Card = e.target.closest && e.target.closest('.tab9-node-card');
       if (!clickedTab9Card) {
@@ -12577,7 +12577,7 @@
       }
     }
 
-    // 經銷頁撥款小鈴鐺點外部關閉
+    
     const distBellWrap = document.getElementById('distPayoutBellWrapper');
     const distBellDrop = document.getElementById('distPayoutNotifyDropdown');
     if (distBellDrop && distBellDrop.classList.contains('active') && distBellWrap && !distBellWrap.contains(e.target)) {
@@ -12680,9 +12680,9 @@
     }
   }
 
-  // ==============================
-  // 模組：商城上架圖片處理 (1:1白底處理、多圖陣列，支援逐張增刪)
-  // ==============================
+  
+  
+  
   async function handleMallImageSelect(input) {
     let files = Array.from(input.files || []);
     if (files.length === 0) return;
@@ -12724,15 +12724,15 @@
     });
   }
 
-  // ==========================================
-  // 通用圖片左右順序調換引擎 (調換後輸出試算表網址順序即連動調換)
-  // ==========================================
+  
+  
+  
   function moveImageItem(type, index, direction) {
     let arr = type === 'inv' ? invImageStateArray : (type === 'mall' ? mallImageStateArray : logisticsImageStateArray);
     const newIndex = index + direction;
     if (newIndex < 0 || newIndex >= arr.length) return;
     
-    // 交換陣列元素位置
+    
     const temp = arr[index];
     arr[index] = arr[newIndex];
     arr[newIndex] = temp;
@@ -12750,9 +12750,9 @@
     triggerInstantImageSync('mall');
   }
 
-  // ==========================================
-  // 全域照片拖曳引擎 (HTML5 Drag & Drop ＋ Touch 相容，0 秒極速換位)
-  // ==========================================
+  
+  
+  
   let dragSourceType = null;
   let dragSourceIndex = null;
   let autoSaveTimerMap = { inv: null, mall: null, restock: null };
@@ -12795,16 +12795,16 @@
 
     let arr = (type === 'inv') ? invImageStateArray : ((type === 'mall') ? mallImageStateArray : restockImageStateArray);
     
-    // 0 秒陣列切換位置：最左第一張，最右最後一張
+    
     const moved = arr.splice(dragSourceIndex, 1)[0];
     arr.splice(targetIndex, 0, moved);
 
-    // 0ms 立即重繪畫面
+    
     if (type === 'inv') renderInvImages();
     else if (type === 'mall') renderMallImages();
     else if (type === 'restock') renderRestockImages();
 
-    // 觸發 3 秒防抖後端自動回寫
+    
     triggerImageOrderDebounceSave(type);
   }
 
@@ -12815,7 +12815,7 @@
     dragSourceIndex = null;
   }
 
-  // 3 秒防抖自動回寫試算表
+  
   function triggerImageOrderDebounceSave(type) {
     if (autoSaveTimerMap[type]) {
       clearTimeout(autoSaveTimerMap[type]);
@@ -12834,7 +12834,7 @@
       images = restockImageStateArray;
     }
 
-    // 若非編輯既有商品（尚未建檔），只排前端順序，等點擊儲存時一次寫入
+    
     if (!rowId) return;
 
     autoSaveTimerMap[type] = setTimeout(async () => {
@@ -12846,7 +12846,7 @@
         };
         const res = await apiCall('updateItemImageOrder', payload);
         if (res && res.status === 'success') {
-          // 同步本地快取網址順序
+          
           if (type === 'inv' && typeof inventoryCache !== 'undefined') {
             const idx = inventoryCache.findIndex(x => Number(x._rowId) === Number(rowId));
             if (idx !== -1 && res.data && res.data.imageUrl) {
@@ -13023,9 +13023,9 @@
     }
   }
 
-  // ==============================
-  // 模組：進貨建檔圖片處理
-  // ==============================
+  
+  
+  
   function handleInvImageSelect(input) {
     let files = Array.from(input.files || []);
     if (files.length === 0) return;
@@ -13117,7 +13117,7 @@
     }
 
     let finalResult;
-    // 1. 優先採用 google.script.run 原生通訊
+    
     if (typeof google !== 'undefined' && google.script && google.script.run && typeof google.script.run[action] === 'function') {
       try {
         const result = await new Promise((resolve, reject) => {
@@ -13147,7 +13147,7 @@
         let resolvedEmail = String(payload.email || '').trim().toLowerCase();
         let resolvedPhone = cleanPhoneStr(payload.phone);
 
-        // 自動掃描登入卡片內實際可見的下拉選單與輸入框，不依賴固定 DOM ID
+        
         const authRoot = document.getElementById('authOverlay') || document;
         const selects = Array.from(authRoot.querySelectorAll('select'));
         for (let i = 0; i < selects.length; i++) {
@@ -13210,7 +13210,7 @@
         finalResult = null;
       }
 
-      // 外部網頁備援：若後端尚未更新或未命中，自動透過會員清單精準核對公司統編/手機與信箱
+      
       const needClientVerifyFallback = (
         action === 'directLoginDistributor' &&
         (!finalResult || finalResult.status === 'error' || !finalResult.data || finalResult.data.isRegistered !== true)
@@ -13449,7 +13449,7 @@
       return;
     }
 
-    // 整個 .inv-card 長條框綁定 onclick="toggleInvEdit(...)"，點選長條框任意位置皆可展開或收合
+    
     container.innerHTML = filtered.map(item => {
       const specText = item.spec || '-';
       const ingText = item.ingredients || '-';
@@ -13537,7 +13537,7 @@
 
     if (!form) return;
 
-    // 若該卡片已經是展開狀態，再次點擊長條框即收合
+    
     if (card && card.classList.contains('editing')) {
       closeForm('inv');
       return;
@@ -13662,7 +13662,7 @@
       };
     }
 
-    // 尋找該經銷商在《商城上下架》V 欄 === myId 的專屬設定列
+    
     const myMallRow = (mallCache || []).find(function(x) {
       return String(x.mallPrdId || '').trim() === selId && String(x.ownerId || '').trim().toUpperCase() === myIdUpper;
     });
@@ -13672,7 +13672,7 @@
     const distStatus = myMallRow ? (myMallRow.status || '上架中') : (item.status || '上架中');
     const distLog = myMallRow ? (myMallRow.mallLog || '') : '';
 
-    // 依該經銷商在《商品進銷存》R 欄 === myId 的專屬列計算進貨累計、可用庫存與銷貨數
+    
     const rawPid = String(item.productId || '').trim();
     let distRemain = 0;
     let distInTotal = 0;
@@ -13736,7 +13736,7 @@
     const modeSeg = document.getElementById('btnMallModeSingle') ? document.getElementById('btnMallModeSingle').parentElement : null;
     const actionFooter = btnSubmit ? btnSubmit.parentElement : null;
 
-    // 檢視權限下僅解鎖：mallStatus (上下架)、mallStartDate (起日)、mallEndDate (迄日)，其餘全面封印
+    
     const allowedInViewIds = new Set(['editMallRowId', 'mallStatus', 'mallStartDate', 'mallEndDate']);
     const mallInputs = form.querySelectorAll('input, select, textarea');
     mallInputs.forEach(function(el) {
@@ -13822,11 +13822,17 @@
       }
 
       const mallIdSelect = document.getElementById('mallPrdId');
-      if (mallIdSelect && item.mallPrdId && !Array.from(mallIdSelect.options).some(function(opt) { return opt.value === item.mallPrdId; })) {
-        const newOpt = document.createElement('option');
-        newOpt.value = item.mallPrdId;
-        newOpt.text = item.mallPrdId + ' (既有)';
-        mallIdSelect.add(newOpt);
+      if (mallIdSelect && item.mallPrdId) {
+        const optText = getMallShelfOptionText(item.mallPrdId, item.productName);
+        const existingOpt = Array.from(mallIdSelect.options).find(function(opt) { return opt.value === item.mallPrdId; });
+        if (existingOpt) {
+          existingOpt.text = optText;
+        } else {
+          const newOpt = document.createElement('option');
+          newOpt.value = item.mallPrdId;
+          newOpt.text = optText;
+          mallIdSelect.add(newOpt);
+        }
       }
       if (mallIdSelect) mallIdSelect.value = item.mallPrdId || '';
       document.getElementById('mallType').value = item.type || '';
@@ -13943,7 +13949,7 @@
       const itemsHtml = grouped[shelfId].map(item => {
         const isBundle = Boolean(item.productId && item.productId.startsWith('BUNDLE:'));
 
-        // 💥 套組即時動態短板可售套數運算
+        
         let dynamicBundleStock = Number(item.shelfQty || 0);
         let bundleDetailText = '';
 
@@ -14035,7 +14041,7 @@
     }).join('');
   }
 
-  // 架號整個長條標題列點擊展開/收合
+  
   function toggleShelfGroup(groupDomId) {
     const groupEl = document.getElementById(groupDomId);
     const iconEl = document.getElementById('icon-' + groupDomId);
@@ -14053,7 +14059,7 @@
     const slotId = type === 'inv' ? 'invTopFormSlot' : (type === 'mall' ? 'mallTopFormSlot' : (type === 'mem' ? 'memTopFormSlot' : (type === 'order' ? 'orderTopFormSlot' : 'logisticsTopFormSlot')));
     const form = document.getElementById(formId);
     const slot = document.getElementById(slotId);
-    // 新增進貨時，自動帶入 IN-yyyymmddhhmmss 最新時間編號
+    
     if (type === 'inv') {
       generateAutoId();
     }
@@ -14107,7 +14113,7 @@
     }
   }
 
-  // 關鍵修復：收合表單時強制將表單搬回頂部安全插槽，徹底杜絕列表重繪時表單變成 null 的問題
+  
   function closeForm(type) {
     const formId = type === 'inv' ? 'addFormContainer' : (type === 'mall' ? 'mallAddFormContainer' : (type === 'mem' ? 'memAddFormContainer' : (type === 'order' ? 'orderAddFormContainer' : 'logisticsAddFormContainer')));
     const safeSlotId = type === 'inv' ? 'invTopFormSlot' : (type === 'mall' ? 'mallTopFormSlot' : (type === 'mem' ? 'memTopFormSlot' : (type === 'order' ? 'orderTopFormSlot' : 'logisticsTopFormSlot')));
@@ -14171,7 +14177,7 @@
     const item = inventoryCache.find(x => Number(x._rowId) === Number(rowId));
     if (!item) return;
     openNewForm('inv');
-    // 自動生成當下最新秒數的 IN-yyyymmddhhmmss，絕不重複使用舊商品編號！
+    
     generateAutoId();
     document.getElementById('invName').value = item.productName || '';
     document.getElementById('invCategory').value = item.category || '';
@@ -14192,15 +14198,19 @@
     showToast("已複製進貨屬性，請更換圖片及產生新編號後儲存。");
   }
 
-  // 點擊架位橫條上的「＋」純圖示按鈕，直接為該 SEL- 架號新增同款不同規格/包裝項目
+  
   function addNewItemToShelf(shelfId) {
     openNewForm('mall');
     const mallIdSelect = document.getElementById('mallPrdId');
     if (mallIdSelect) {
-      if (!Array.from(mallIdSelect.options).some(opt => opt.value === shelfId)) {
+      const optText = getMallShelfOptionText(shelfId);
+      const existingOpt = Array.from(mallIdSelect.options).find(opt => opt.value === shelfId);
+      if (existingOpt) {
+        existingOpt.text = optText;
+      } else {
         const opt = document.createElement('option');
         opt.value = shelfId;
-        opt.text = shelfId + " (既有)";
+        opt.text = optText;
         mallIdSelect.add(opt);
       }
       mallIdSelect.value = shelfId;
@@ -14214,11 +14224,17 @@
     openNewForm('mall');
     document.getElementById('mallSelectProduct').value = item.productId || '';
     const mallIdSelect = document.getElementById('mallPrdId');
-    if (mallIdSelect && item.mallPrdId && !Array.from(mallIdSelect.options).some(opt => opt.value === item.mallPrdId)) {
-      const newOpt = document.createElement('option');
-      newOpt.value = item.mallPrdId;
-      newOpt.text = item.mallPrdId + " (既有)";
-      mallIdSelect.add(newOpt);
+    if (mallIdSelect && item.mallPrdId) {
+      const optText = getMallShelfOptionText(item.mallPrdId, item.productName);
+      const existingOpt = Array.from(mallIdSelect.options).find(opt => opt.value === item.mallPrdId);
+      if (existingOpt) {
+        existingOpt.text = optText;
+      } else {
+        const newOpt = document.createElement('option');
+        newOpt.value = item.mallPrdId;
+        newOpt.text = optText;
+        mallIdSelect.add(newOpt);
+      }
     }
     if (mallIdSelect) mallIdSelect.value = item.mallPrdId || '';
     document.getElementById('mallType').value = item.type || '';
@@ -14249,7 +14265,7 @@
     showToast("已複製商品資料！請修改不同規格後點擊儲存。");
   }
 
-  // 日期欄位快速控制：恢復留白機制與帶入今日
+  
   function clearDateInput(inputId) {
     const el = document.getElementById(inputId);
     if (el) {
@@ -14273,15 +14289,14 @@
   }
 
 
-  // ==========================================
-  // 模組：既有商品「補貨登記」前端邏輯 (支援最多 10 張多圖輪調解析 ‧ 賈伯斯純線條極簡風)
-  // ==========================================
+  
+  
+  
   let currentRestockItem = null;
-  let restockImagesArray = []; // 最多支援 10 張 Base64 照片陣列
+  let restockImagesArray = []; 
 
-  /**
-   * Apple 極簡懸浮膠囊 Toast (取代 alert)
-   */
+  
+
   function showRestockToast(msg, type = "info") {
     const toast = document.getElementById('restockToastPill');
     const icon = document.getElementById('restockToastIcon');
@@ -14311,9 +14326,8 @@
     }, 2800);
   }
 
-  /**
-   * 開啟補貨模態窗
-   */
+  
+
   function openRestockModal(target) {
     let item = null;
     if (typeof target === 'object' && target !== null) {
@@ -14330,7 +14344,7 @@
     currentRestockItem = item;
     restockImagesArray = [];
 
-    // 1. 商品資訊卡片
+    
     const thumbEl = document.getElementById('restockProductThumb');
     if (thumbEl) {
       let rawImg = item.imageUrl || '';
@@ -14351,7 +14365,7 @@
     const stockEl = document.getElementById('restockCurrentStock');
     if (stockEl) stockEl.textContent = `庫存 ${effStock.availableStock} 件`;
 
-    // 2. 表單欄位重設
+    
     const qtyInput = document.getElementById('restockQuantityInput');
     if (qtyInput) qtyInput.value = '1';
 
@@ -14361,7 +14375,7 @@
     const notesText = document.getElementById('restockNotesTextarea');
     if (notesText) notesText.value = '';
 
-    // 3. 人員：自動鎖定登入人員「會員編號_人名」
+    
     const opInput = document.getElementById('restockOperatorInput');
     if (opInput) {
       const session = (typeof getActiveDistributorSession === 'function') ? getActiveDistributorSession() : null;
@@ -14376,13 +14390,13 @@
       }
     }
 
-    // 4. 重設照片橫向軌道
+    
     renderRestockThumbnailsStrip();
 
-    // 5. 渲染歷史履歷
+    
     renderRestockHistory(item);
 
-    // 6. 展現視窗
+    
     const modal = document.getElementById('restockModal');
     if (modal) modal.style.display = 'flex';
   }
@@ -14639,9 +14653,8 @@
     if (el) el.click();
   }
 
-  /**
-   * 渲染最多 10 張縮圖橫向滑軌
-   */
+  
+
   function renderRestockThumbnailsStrip() {
     const strip = document.getElementById('restockThumbnailsStrip');
     const badge = document.getElementById('restockPhotoCountBadge');
@@ -14674,9 +14687,8 @@
     }
   }
 
-  /**
-   * 拍照或批量選取照片後自動調用 AI (支援一次 1~10 張，累加不覆蓋)
-   */
+  
+
   function handleRestockBatchImageSelect(e) {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
@@ -14700,7 +14712,7 @@
         if (loadedCount === filesToRead.length) {
           renderRestockThumbnailsStrip();
           showRestockToast(`已載入 ${filesToRead.length} 張照片，啟動多 Key 輪調解析...`, 'info');
-          // 自動觸發多圖輪調 AI 解析！
+          
           callRestockAiAnalyze();
         }
       };
@@ -14710,9 +14722,8 @@
     e.target.value = '';
   }
 
-  /**
-   * 調用後端 Gemini 輪調池解析所有照片
-   */
+  
+
   async function callRestockAiAnalyze() {
     if (!restockImagesArray || restockImagesArray.length === 0) {
       showRestockToast('請先拍攝或上傳包裝照片', 'info');
@@ -14725,7 +14736,7 @@
     if (statusText) statusText.textContent = `輪調解析中 (${restockImagesArray.length}張)...`;
 
     try {
-      // 一次將所有照片陣列傳給後端，後端依序指派不同的 API KEY 輪流呼叫
+      
       const res = await apiCall('analyzeImageWithGemini', {
         imagesBase64: restockImagesArray,
         targetProduct: currentRestockItem ? (currentRestockItem.productName || '') : ''
@@ -14737,13 +14748,13 @@
       if (res && res.status === 'success' && res.data) {
         const d = res.data;
 
-        // 1. 數量自動填入 (若辨識到整箱或包裝數量大於 0)
+        
         if (d.quantity !== undefined && d.quantity !== null && Number(d.quantity) > 0) {
           const qtyInput = document.getElementById('restockQuantityInput');
           if (qtyInput) qtyInput.value = Number(d.quantity);
         }
 
-        // 2. 有效日期、批號多圖綜整寫入「備註」
+        
         let noteParts = [];
         if (d.expiryDate) {
           noteParts.push(`有效日期：${d.expiryDate}`);
@@ -14760,7 +14771,7 @@
           if (notesEl) notesEl.value = noteParts.join(' ｜ ');
         }
 
-        // 3. 狀態自適應對位
+        
         if (d.status) {
           const sel = document.getElementById('restockStatusSelect');
           if (sel) {
@@ -14784,9 +14795,8 @@
     }
   }
 
-  /**
-   * 清空重設
-   */
+  
+
   function clearRestockFormFields() {
     const qtyInput = document.getElementById('restockQuantityInput');
     if (qtyInput) qtyInput.value = '1';
@@ -14803,9 +14813,8 @@
     showRestockToast('表單已重設', 'info');
   }
 
-  /**
-   * 確認送出補貨記錄 (10 張照片全部寫入 Drive 與進銷存工作表)
-   */
+  
+
   async function submitRestockRecord() {
     if (!currentRestockItem) {
       showRestockToast('無效的商品參照', 'error');
@@ -14827,7 +14836,7 @@
     const btnSubmit = document.getElementById('btnSubmitRestock');
     if (btnSubmit) btnSubmit.disabled = true;
 
-    // 樂觀 UI：總部更新主檔列；經銷商更新或建立自己 ownerId 的獨立列，0ms 立即更新
+    
     const rowId = currentRestockItem._rowId;
     const masterPid = String(currentRestockItem.productId || '').trim();
     const targetIdx = (inventoryCache || []).findIndex(function(x) { return Number(x._rowId) === Number(rowId); });
@@ -14924,7 +14933,7 @@
     }
   }
 
-  // 雙相容別名
+  
   window.submitRestockRecord = submitRestockRecord;
   window.submitRestockData = submitRestockRecord;
 
@@ -14962,7 +14971,7 @@
     }
   }
 
-  // 二階段原位內聯確認刪除 (替代 window.confirm，徹底免除阻斷彈窗)
+  
   function askInlineDeleteInv(rowId) {
     const zone = document.getElementById(`inv-del-zone-${rowId}`);
     if (!zone) return;
@@ -14989,7 +14998,7 @@
     const backupCache = JSON.parse(JSON.stringify(inventoryCache));
     const targetRow = Number(rowId);
 
-    // 0ms 樂觀移除並重繪
+    
     inventoryCache = inventoryCache
       .filter(x => Number(x._rowId) !== targetRow)
       .map(x => {
@@ -15022,7 +15031,7 @@
     }
   }
 
-  // 1. 進貨編號：強制鎖定 IN-yyyymmddhhmmss (精確 14 碼當下時間戳)
+  
   function generateAutoId() {
     const pad = (n) => String(n).padStart(2, '0');
     const d = new Date();
@@ -15033,7 +15042,7 @@
     return newInId;
   }
 
-  // 2. 上架編號：全面修正並強制鎖定 SEL- 開頭 (嚴禁 SHF-)
+  
   function generateMallId() {
     const pad = (n) => String(n).padStart(2, '0');
     const d = new Date();
@@ -15051,7 +15060,7 @@
     }
   }
 
-  // 3. 出貨編號：強制鎖定 OUT- 開頭
+  
   function generateOutId() {
     const pad = (n) => String(n).padStart(2, '0');
     const d = new Date();
@@ -15073,7 +15082,7 @@
       const res = await apiCall('analyzeImageWithGemini', { imageBase64: currentInvImageBase64 });
       if (res && res.status === 'success' && res.data) {
         const d = res.data;
-        // 遵守新做法：進貨編號絕對鎖定 IN-yyyymmddhhmmss，絕不被 AI 外部條碼覆蓋！
+        
         const curInvId = document.getElementById('invId').value;
         if (!curInvId || !curInvId.startsWith('IN-')) {
           generateAutoId();
@@ -15127,7 +15136,7 @@
       return;
     }
 
-    // 樂觀 UI：備份舊快取，立即更新本地快取並關閉表單重繪畫面，實現零等待無縫體驗
+    
     const backupCache = JSON.parse(JSON.stringify(inventoryCache));
     const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
     let tempRowId = rowId ? Number(rowId) : null;
@@ -15184,7 +15193,7 @@
       const res = await apiCall(action, payload);
       if (res && res.status === 'success') {
         const resData = res.data || {};
-        // 將後端寫入後的真實列號 _rowId 與雲端圖片網址精準綁回本地快取
+        
         const targetIdx = inventoryCache.findIndex(x => Number(x._rowId) === Number(tempRowId));
         if (targetIdx !== -1) {
           if (resData._rowId) inventoryCache[targetIdx]._rowId = Number(resData._rowId);
@@ -15214,7 +15223,7 @@
     const backupCache = JSON.parse(JSON.stringify(inventoryCache));
     const targetRow = Number(rowId);
 
-    // 樂觀 UI：立即從畫面移除，並將試算表後方列號 > targetRow 的項目自動 -1 校準，確保列號對齊
+    
     inventoryCache = inventoryCache
       .filter(x => Number(x._rowId) !== targetRow)
       .map(x => {
@@ -15247,18 +15256,68 @@
     }
   }
 
-  // ==========================================
-  // 商城列表載入與渲染
-  // ==========================================
+  
+  
+  
+  function getMallShelfOptionText(shelfId, fallbackName) {
+    const cleanId = String(shelfId || '').trim();
+    if (!cleanId) return '';
+
+    const list = Array.isArray(mallCache) ? mallCache : [];
+    const matchedRows = list.filter(function(m) {
+      return m && String(m.mallPrdId || '').trim() === cleanId;
+    });
+
+    const masterRows = matchedRows.filter(function(m) {
+      return (typeof isHqOwnerTag === 'function') ? isHqOwnerTag(m.ownerId) : true;
+    });
+    const sourceRows = masterRows.length > 0 ? masterRows : matchedRows;
+
+    const nameSet = new Set();
+    sourceRows.forEach(function(m) {
+      let name = String(m.productName || '').trim();
+      if (!name && m.productId && Array.isArray(inventoryCache)) {
+        const cleanPid = String(m.productId).trim();
+        const invHit = inventoryCache.find(function(inv) {
+          return inv && String(inv.productId || '').trim() === cleanPid;
+        });
+        if (invHit) name = String(invHit.productName || '').trim();
+      }
+      if (name) nameSet.add(name);
+    });
+
+    if (nameSet.size === 0 && fallbackName) {
+      const fb = String(fallbackName).trim();
+      if (fb) nameSet.add(fb);
+    }
+
+    const labelText = nameSet.size > 0 ? Array.from(nameSet).join(' / ') : '既有';
+    return cleanId + ' (' + labelText + ')';
+  }
+
   function syncMallShelfSelectUI() {
     const mallIdSelect = document.getElementById('mallPrdId');
     if (mallIdSelect) {
       const currentVal = mallIdSelect.value;
-      const existingIds = new Set(mallCache.map(m => m.mallPrdId).filter(Boolean));
-      mallIdSelect.innerHTML = '<option value="">-- 請選擇既有架號，或點擊上方魔術棒新增 --</option>';
-      existingIds.forEach(id => {
-        mallIdSelect.innerHTML += `<option value="${id}">${id} (既有)</option>`;
+      const existingIds = new Set(
+        (Array.isArray(mallCache) ? mallCache : [])
+          .map(function(m) { return m && String(m.mallPrdId || '').trim(); })
+          .filter(Boolean)
+      );
+
+      mallIdSelect.innerHTML = '';
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = '-- 請選擇既有架號，或點擊上方魔術棒新增 --';
+      mallIdSelect.appendChild(defaultOpt);
+
+      existingIds.forEach(function(id) {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = getMallShelfOptionText(id);
+        mallIdSelect.appendChild(opt);
       });
+
       if (currentVal && existingIds.has(currentVal)) mallIdSelect.value = currentVal;
     }
   }
@@ -15269,7 +15328,7 @@
       renderMallList();
       return;
     }
-    // 重要防護：清空商城列表顯示載入中之前，先將商城表單安全搬回頂部插槽
+    
     closeForm('mall');
 
     const container = document.getElementById('mallListContainer');
@@ -15290,14 +15349,14 @@
   }
 
   function renderMallList() {
-    // 重要防護：重繪列表前，先確保商城編輯表單已歸位至安全插槽
+    
     closeForm('mall');
 
     const canEditMall = canEditTab('tab2');
     const kwElement = document.getElementById('filterMallKeyword');
     const kw = kwElement ? kwElement.value.trim().toLowerCase() : '';
 
-    // 同步顯示總部所設定的所有商城商品，經銷商各自依專屬列計算可售量與上下架日期
+    
     const filtered = getMasterMallItems().filter(function(item) {
       if (!kw) return true;
       const eff = getEffectiveMallView(item);
@@ -15392,7 +15451,7 @@
     const backupCache = JSON.parse(JSON.stringify(mallCache));
     const targetRow = Number(rowId);
 
-    // 樂觀 UI：立即從畫面刪除，並將試算表後方列號 > targetRow 的項目自動 -1 校準
+    
     mallCache = mallCache
       .filter(x => Number(x._rowId) !== targetRow)
       .map(x => {
@@ -15430,15 +15489,14 @@
     }
   }
 
-  // ==========================================
-  // 商城表單相關互動與儲存功能 (支援單品與組合套組雙模態)
-  // ==========================================
-  let currentMallMode = 'single'; // 'single' | 'bundle'
-  let mallBundleWorkingItems = []; // [{ productId, productName, spec, price, qty, stockQty }]
+  
+  
+  
+  let currentMallMode = 'single'; 
+  let mallBundleWorkingItems = []; 
 
-  /**
-   * 切換單品 / 套組模式
-   */
+  
+
   function switchMallMode(mode) {
     currentMallMode = mode;
     const btnSingle = document.getElementById('btnMallModeSingle');
@@ -15452,7 +15510,7 @@
       if (slotBundle) slotBundle.style.display = 'flex';
       if (slotSingle) slotSingle.style.display = 'none';
 
-      // 填充可加入套組的商品候選選單
+      
       populateBundleCandidateDropdown();
       renderBundleWorkingItems();
       showToast('已切換為：組合套組模式');
@@ -15465,9 +15523,8 @@
     }
   }
 
-  /**
-   * 填充候選子品項選單
-   */
+  
+
   function populateBundleCandidateDropdown() {
     const sel = document.getElementById('mallSelectBundleCandidate');
     if (!sel) return;
@@ -15479,9 +15536,8 @@
     });
   }
 
-  /**
-   * 點選「＋」加入一個子品項進套組
-   */
+  
+
   function addBundleComponentItem() {
     const sel = document.getElementById('mallSelectBundleCandidate');
     if (!sel || !sel.value) {
@@ -15493,12 +15549,12 @@
     const invItem = (inventoryCache || []).find(x => x.productId === pid);
     if (!invItem) return;
 
-    // 若已存在，數量直接 +1
+    
     const existing = mallBundleWorkingItems.find(x => x.productId === pid);
     if (existing) {
       existing.qty += 1;
     } else {
-      // 尋找其單品原價參考
+      
       const mallRef = (mallCache || []).find(m => m.productId === pid);
       const refPrice = mallRef ? Number(mallRef.price || 0) : 0;
 
@@ -15513,7 +15569,7 @@
       });
     }
 
-    // 若上架品名尚未填寫，自動給予優雅的建議名稱
+    
     const nameEl = document.getElementById('mallProductName');
     if (nameEl && (!nameEl.value || nameEl.value.trim() === '')) {
       nameEl.value = `${invItem.productName} 特惠套組`;
@@ -15523,9 +15579,8 @@
     sel.value = '';
   }
 
-  /**
-   * 子品項數量增減
-   */
+  
+
   function updateBundleComponentQty(pid, delta) {
     const match = mallBundleWorkingItems.find(x => x.productId === pid);
     if (!match) return;
@@ -15537,17 +15592,15 @@
     renderBundleWorkingItems();
   }
 
-  /**
-   * 移除子品項
-   */
+  
+
   function removeBundleComponentItem(pid) {
     mallBundleWorkingItems = mallBundleWorkingItems.filter(x => x.productId !== pid);
     renderBundleWorkingItems();
   }
 
-  /**
-   * 渲染套組子品項清單與即時計算
-   */
+  
+
   function renderBundleWorkingItems() {
     const listEl = document.getElementById('mallBundleItemsList');
     const tipEl = document.getElementById('mallBundleCalculationTip');
@@ -15585,13 +15638,12 @@
       </div>
     `).join('');
 
-    // 計算木桶短板套數與原價總和
+    
     computeBundleStats();
   }
 
-  /**
-   * 賈伯斯短板原則：計算套組最大可組裝套數與金額建議
-   */
+  
+
   function computeBundleStats() {
     const tipEl = document.getElementById('mallBundleCalculationTip');
     if (mallBundleWorkingItems.length === 0) return;
@@ -15609,7 +15661,7 @@
 
     if (maxPossibleSets === 999999) maxPossibleSets = 0;
 
-    // 自動回填可售數量與定價參考
+    
     const shelfQtyEl = document.getElementById('mallShelfQty');
     if (shelfQtyEl) shelfQtyEl.value = maxPossibleSets;
 
@@ -15639,7 +15691,7 @@
     }
   }
 
-  // 自動帶入進貨庫存資訊（支援單品手填與帶入）
+  
   function autoFillMallData() {
     const pid = document.getElementById('mallSelectProduct').value;
     const inIdEl = document.getElementById('mallInProductId');
@@ -15664,7 +15716,7 @@
       if (shelfQtyEl && (!shelfQtyEl.value || shelfQtyEl.value === '0')) {
         shelfQtyEl.value = item.availableStock || 0;
       }
-      // 自動對應「產品費用表」A 欄＋國碼 TW 帶入台灣售價（保持可編輯）
+      
       if (typeof getTwPriceByProductName === 'function') {
         const twPrice = getTwPriceByProductName(item.productName);
         if (twPrice !== null && twPrice !== undefined) {
@@ -15687,7 +15739,7 @@
     }
   }
 
-  // 2. 上架編號：全面強制鎖定 SEL-yyyymmddhhmmss
+  
   function generateMallId() {
     const pad = (n) => String(n).padStart(2, '0');
     const d = new Date();
@@ -15706,7 +15758,7 @@
     return newId;
   }
 
-  // VIP 特價計算：預設帶入 85 折
+  
   function calcVipPrice(forceReset = false) {
     const p = document.getElementById('mallPrice')?.value;
     const vipEl = document.getElementById('mallVipPrice');
@@ -15809,9 +15861,8 @@
     }
   }
 
-  /**
-   * 送出上架儲存 (支援單品與組合套組語法打包)
-   */
+  
+
   async function submitMallData() {
     const btn = document.getElementById('btnSubmitMall');
     const rowId = document.getElementById('editMallRowId').value;
@@ -15820,7 +15871,7 @@
     const isHq = isHeadquartersUser();
     const tab2Perm = getTabPermission('tab2');
 
-    // 經銷商（或檢視權限）僅儲存上下架狀態與起迄日期，絕不修改總部商品設定
+    
     if (!isHq || tab2Perm === 'view') {
       if (!rowId) {
         showToast('您目前沒有新增上架權限');
@@ -15903,13 +15954,13 @@
     let defaultProductName = '';
     let defaultCategory = '營養保養組合';
 
-    // 依當前模式分流
+    
     if (currentMallMode === 'bundle') {
       if (mallBundleWorkingItems.length === 0) {
         showToast('套組模式下必須加入至少 1 項商品！');
         return;
       }
-      // 打包為極簡配比語法：BUNDLE:IN-xxx*2+IN-yyy*1
+      
       inProductId = 'BUNDLE:' + mallBundleWorkingItems.map(x => `${x.productId}*${x.qty}`).join('+');
       defaultProductName = mallBundleWorkingItems.map(x => `${x.productName}x${x.qty}`).join('＋');
     } else {
@@ -16048,9 +16099,9 @@
     }
   }
 
-  // ==========================================
-  // 分頁 3：會員管理列表載入、渲染、手風琴編輯與樂觀 UI 增刪改
-  // ==========================================
+  
+  
+  
 
   function getFormattedNowTime(compact = false) {
     const d = new Date();
@@ -16068,12 +16119,12 @@
   function generateMemId() {
     const typeVal = document.getElementById('memType')?.value || '一般會員';
     if (typeVal === '經銷會員') {
-      // 經銷商全面採用國碼-年-月日-序號格式
+      
       if (typeof autoComputeDistributorId === 'function') {
         autoComputeDistributorId();
       }
     } else {
-      // 一般與 VIP 會員統一為 國碼2碼-MEM-yyyymmddhhmmss
+      
       const memIdEl = document.getElementById('memId');
       if (memIdEl) memIdEl.value = 'TW-MEM-' + getFormattedNowTime(true);
     }
@@ -16084,14 +16135,14 @@
     if (el) el.value = getFormattedNowTime(false);
   }
 
-  // 標準化手機電話字串（去除符號空格，統一 09 開頭以利高精準比對）
+  
   function normalizeMemberPhone(p) {
     let s = String(p || '').replace(/\D/g, '');
     if (s.startsWith('886')) s = '0' + s.slice(3);
     return s;
   }
 
-  // 身分切換動態分流：強制覆蓋 !important 確保經銷商 100% 隱藏晉升，只顯示申請日與到期日
+  
   function handleMemTypeChange() {
     const typeVal = document.getElementById('memType').value;
     const memIdEl = document.getElementById('memId');
@@ -16100,7 +16151,7 @@
     const expiryInput = document.getElementById('memExpiryDate');
     const regLabel = document.getElementById('lblMemRegTime');
 
-    // 僅在新增會員時依類型調整編號前綴，編輯既有會員時嚴格保留原編號
+    
     const isEditingExisting = Boolean(document.getElementById('editMemRowId')?.value);
     if (!isEditingExisting && memIdEl && memIdEl.value) {
       if (typeVal === '經銷會員' && memIdEl.value.startsWith('MEM-')) {
@@ -16112,7 +16163,7 @@
 
     if (typeVal === '經銷會員') {
       if (regLabel) regLabel.innerText = '申請';
-      // 💥 採用 setProperty 加權覆蓋 CSS !important，徹底隱藏晉升欄位！
+      
       if (rowVipTime) rowVipTime.style.setProperty('display', 'none', 'important');
       if (rowExpiry) rowExpiry.style.setProperty('display', 'flex', 'important');
       if (expiryInput) expiryInput.placeholder = '經銷商有效到期日 (例如: 2027/01/31)';
@@ -16124,7 +16175,7 @@
       const vipTimeEl = document.getElementById('memVipTime');
       if (vipTimeEl && !vipTimeEl.value.trim()) vipTimeEl.value = getFormattedNowTime(false);
     } else {
-      // 一般會員：晉升與到期日皆隱藏
+      
       if (regLabel) regLabel.innerText = '註冊';
       if (rowVipTime) rowVipTime.style.setProperty('display', 'none', 'important');
       if (rowExpiry) rowExpiry.style.setProperty('display', 'none', 'important');
@@ -16216,9 +16267,9 @@
     }
   }
 
-  // 會員類型與審核狀態雙重過篩狀態機
-  var currentMemberTypeFilter = ''; // '' | '經銷會員' | 'VIP會員' | '一般會員'
-  var currentMemberStatusFilter = ''; // '' | '審核中' | '補件中' | '有效' | '失效'
+  
+  var currentMemberTypeFilter = ''; 
+  var currentMemberStatusFilter = ''; 
   function setMemberTypeFilter(type) {
     if (currentMemberTypeFilter === type) {
       currentMemberTypeFilter = '';
@@ -16291,7 +16342,7 @@
     }
   }
 
-  // 反查推薦人階層資訊（支援直屬上線與上上線推薦人姓名與編號反查）
+  
   function getReferrerChainInfo(targetMemberId) {
     const members = Array.isArray(memberCache) ? memberCache : [];
     const target = members.find(m => String(m.memberId || '').trim() === String(targetMemberId || '').trim());
@@ -16337,7 +16388,7 @@
     const kwElement = document.getElementById('filterMemberKeyword');
     const kw = kwElement ? kwElement.value.toLowerCase() : '';
 
-    // 嚴格同一人驗證鐵律（同姓名 且 同電話）
+    
     const activeDistPersonKeys = new Set();
     memberCache.forEach(item => {
       const itemId = String(item.memberId || '').trim().toUpperCase();
@@ -16357,7 +16408,7 @@
     const currentSession = getActiveDistributorSession();
     const currentMyId = String(currentSession.memberId || '').trim();
 
-    // 🌟 嚴格權限過濾：總部看全體；經銷商僅看自己、兩代下線經銷商與自己直屬一般/VIP會員（排除上線經銷商）
+    
     const bloodlineScopedMembers = bloodline.isHQ 
       ? memberCache 
       : memberCache.filter(m => {
@@ -16368,13 +16419,13 @@
           const isDist = !isGenMem && ((mType === '經銷會員') || /^[A-Z]{2}-\d{2}-\d{4}-\d{3}$/.test(mId) || mId.startsWith('TW-NAMIS'));
 
           if (isDist) {
-            // 本人一定看得到
+            
             if (mId === bloodline.myId) return true;
-            // 下線經銷商（一代或二代）
+            
             return (bloodline.gen1DistIds && bloodline.gen1DistIds.has(mId)) || 
                    (bloodline.gen2DistIds && bloodline.gen2DistIds.has(mId));
           } else {
-            // 一般與 VIP 會員：嚴格只顯示自己直屬推薦的會員
+            
             return (ref === bloodline.myId);
           }
         });
@@ -16393,13 +16444,13 @@
       return true;
     });
 
-    // 🌟 本人鐵律：僅依唯一的 memberId 精確匹配，絕不使用 Email 避免共用信箱時誤判！
+    
     const isSelfMember = (m) => {
       const mId = String(m.memberId || '').trim();
       return (currentMyId && mId === currentMyId);
     };
 
-    // 解析加入／註冊時間戳記（支援 yyyy/MM/dd-HH:mm:ss 與 yyyy/MM/dd HH:mm:ss）
+    
     var parseMemberJoinMs = function(m) {
       var raw = String((m && (m.registerTime || m.registerDate || m.timestamp)) || '').trim();
       var match = raw.match(/(\d{4})[/-](\d{1,2})[/-](\d{1,2})(?:[\sT-]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
@@ -16416,7 +16467,7 @@
       return Number(m && m._rowId) || 0;
     };
 
-    // 1. 分群萃取：本人、總部其他帳號、自己直屬消費會員（排除下線經銷商推薦之消費會員）、一代經銷、二代經銷
+    
     var selfItem = null;
     var otherHqItems = [];
     var directConsumerItems = [];
@@ -16454,7 +16505,7 @@
           gen2ByParentMap[refUpper].push(item);
         }
       } else {
-        // 消費會員（一般／VIP）：只保留自己直屬推薦者，一代與二代經銷商以下的消費會員一律不顯示
+        
         var isMyDirectConsumer = bloodline.isHQ
           ? (refUpper === '' || refUpper === 'TW-NAMIS' || refUpper.indexOf('TW-NAMIS-') === 0 || refUpper === currentMyIdUpper)
           : (refUpper === currentMyIdUpper);
@@ -16464,7 +16515,7 @@
       }
     }
 
-    // 2. 各層級內部嚴格依「加入日期越晚越上面（時間近到遠）」降冪排序
+    
     var sortNewestFirst = function(a, b) {
       var ta = parseMemberJoinMs(a);
       var tb = parseMemberJoinMs(b);
@@ -16479,7 +16530,7 @@
       gen2ByParentMap[parentKey].sort(sortNewestFirst);
     });
 
-    // 3. 組合樹狀顯示序列：本人(1) -> 總部人員 -> 本人直屬消費會員(近到遠) -> 一代經銷商(近到遠) + 該一代名下二代經銷商(近到遠)
+    
     var orderedMembers = [];
     if (selfItem) orderedMembers.push(selfItem);
     for (var h = 0; h < otherHqItems.length; h++) orderedMembers.push(otherHqItems[h]);
@@ -16496,7 +16547,7 @@
         placedGen2Ids[String(children[g2].memberId || '').trim().toUpperCase()] = true;
       }
     }
-    // 補掛上線不在目前一代清單內的孤兒二代經銷（亦維持時間近到遠）
+    
     var remainingGen2 = [];
     Object.keys(gen2ByParentMap).forEach(function(pKey) {
       var arr = gen2ByParentMap[pKey] || [];
@@ -16510,7 +16561,7 @@
       orderedMembers.push(remainingGen2[rem]);
     }
 
-    // 4. 兩段過篩（身分 ＋ 狀態）與關鍵字過篩：本人帳號永遠保留在第一位不被過篩掉
+    
     var filtered = orderedMembers.filter(function(item) {
       if (isSelfMember(item)) return true;
 
@@ -16559,7 +16610,7 @@
       const isVip = (!isDist && !isHqRow && memberType.includes('VIP'));
       const isActive = (String(item.status || '有效').trim() !== '失效');
 
-      // 取得推薦人階層資訊
+      
       const refChain = getReferrerChainInfo(mId);
 
       let gen1Info = "無";
@@ -16576,7 +16627,7 @@
         }
       }
 
-      // 1. 會員身分標籤樣式 (四種身分清晰色彩層級區隔)
+      
       let badgeBg, badgeColor, badgeBorder, badgeIcon, displayType = memberType;
       if (isHqRow) {
         badgeBg = '#0F172A';
@@ -16604,7 +16655,7 @@
         badgeIcon = '<i class="ph ph-user" style="vertical-align: middle; margin-right: 4px; font-size: 14px;"></i>';
       }
 
-      // 2. 右側狀態徽章 (賈伯斯極致體驗：一般會員與 VIP 會員 100% 拔除「審核中」)
+      
       const rawStatus = String(item.status || '有效').trim();
       let statusBadgeHtml = '';
 
@@ -16613,7 +16664,7 @@
           ? `<span style="border: 1px solid #FECACA; background: #FEF2F2; color: #EF4444; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">失效</span>`
           : `<span style="border: 1px solid #A7F3D0; background: #ECFDF5; color: #059669; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">有效</span>`;
       } else if (isDist) {
-        // 唯有經銷夥伴才具有審核資格狀態
+        
         if (rawStatus === '審核中') {
           statusBadgeHtml = `<span style="border: 1px solid #FDE68A; background: #FFFBEB; color: #D97706; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">審核中</span>`;
         } else if (rawStatus === '補件中') {
@@ -16624,7 +16675,7 @@
           statusBadgeHtml = `<span style="border: 1px solid #A7F3D0; background: #ECFDF5; color: #059669; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">有效</span>`;
         }
       } else if (isVip) {
-        // VIP 會員：商城滿額自動晉升，免審核！動態運算 VIP 效期
+        
         const vipExpStr = String(item.vipExpiry || item.vipExpireDate || item.vipExp || '').trim();
         if (vipExpStr && vipExpStr !== '-') {
           const nowYMD = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
@@ -16638,7 +16689,7 @@
           statusBadgeHtml = `<span style="border: 1px solid #FDE68A; background: #FFFBEB; color: #D97706; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; display:inline-flex; align-items:center; gap:3px;"><i class="ph ph-crown"></i> VIP會員</span>`;
         }
       } else {
-        // 一般會員：一般純粹消費者，終身有效、免審核、無效期干擾
+        
         statusBadgeHtml = `<span style="border: 1px solid #CBD5E1; background: #F8FAFC; color: #475569; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; display:inline-flex; align-items:center; gap:4px;"><i class="ph ph-check" style="color:var(--success); font-size:12px;"></i> 正常</span>`;
       }
 
@@ -16657,7 +16708,7 @@
         </div>
       `;
 
-      // 推薦人資訊區塊（雙層推薦人結構：直屬上線 + 上上線）
+      
       let referrerBlockHtml = '';
       if (refChain.isSecondGen) {
         referrerBlockHtml = `
@@ -16695,7 +16746,7 @@
         `;
       }
 
-      // 3. 詳情欄位條件式自適應排版
+      
       let timeDetailsHtml = '';
       if (isHqRow) {
         timeDetailsHtml = [
@@ -16716,7 +16767,7 @@
           renderDetailRow('ph-cake', '生日資訊', bday)
         ].join('');
       } else if (isVip) {
-        // VIP 會員：顯示晉升日期、VIP 到期日與年度滿額累計
+        
         const vipStartDate = item.vipTime || item.vipDate || item.registerTime || '-';
         const vipExpireDate = (vipExp && vipExp !== '-') ? vipExp : '商城滿額展延中';
         timeDetailsHtml = [
@@ -16730,7 +16781,7 @@
           renderDetailRow('ph-cake', '生日資訊', bday)
         ].join('');
       } else {
-        // 一般會員：終身無效期，完全移除過期焦慮
+        
         timeDetailsHtml = [
           renderDetailRow('ph-phone', '聯絡電話', item.phone),
           referrerBlockHtml,
@@ -16787,7 +16838,7 @@
     }).join('');
   }
 
-  // 原位二階段確認刪除（無 alert/confirm 彈窗）
+  
   function askInlineDeleteMember(rowId) {
     const zone = document.getElementById(`mem-del-zone-${rowId}`);
     if (!zone) return;
@@ -16898,7 +16949,7 @@
       document.getElementById('memRegTime').value = item.registerTime || '';
       document.getElementById('memVipTime').value = item.vipTime || '';
 
-      // 1. 基本資料欄位：僅 tab3 權限為「編輯」時可異動，若為「檢視」則全數鎖定唯讀
+      
       const memNameEl = document.getElementById('memName');
       const memPhoneEl = document.getElementById('memPhone');
       const memEmailEl = document.getElementById('memEmail');
@@ -16922,7 +16973,7 @@
         else { memEmailEl.style.removeProperty('background'); memEmailEl.style.cursor = 'text'; }
       }
 
-      // 2. 生日欄位控制
+      
       const bdayInput = document.getElementById('memBirthday');
       if (bdayInput) {
         bdayInput.value = item.birthday || '';
@@ -16936,7 +16987,7 @@
         }
       }
 
-      // 3. 到期日（總部人員可於會員頁手點日曆編輯經銷商到期日；非總部或一般/VIP會員嚴格封印）
+      
       const expiryInput = document.getElementById('memExpiryDate');
       const expiryPicker = document.getElementById('memExpiryDatePicker');
       const expiryLockBadge = document.getElementById('badgeMemExpiryLock');
@@ -16967,7 +17018,7 @@
         expiryLockBadge.style.display = canEditDistExpiry ? 'none' : 'inline-flex';
       }
 
-      // 4. 狀態欄位控制：僅具備 tab3 編輯權限之總部人員可切換審核中/補件中/有效/失效
+      
       const memStatusEl = document.getElementById('memStatus');
       const memStatusLockBadge = document.getElementById('badgeMemStatusLock');
       const canChangeStatus = (isHQUser && canEditTab3);
@@ -16986,20 +17037,20 @@
         }
       }
 
-      // 5. 底部操作按鈕控制：若為「檢視」權限，隱藏清空與儲存按鈕，達到純檢視隔離
+      
       const btnSubmitMem = document.getElementById('btnSubmitMem');
       const eraserIcon = form.querySelector('.ph-eraser');
       const btnClearMem = eraserIcon ? eraserIcon.parentElement : null;
       if (btnSubmitMem) btnSubmitMem.style.display = canEditTab3 ? 'inline-flex' : 'none';
       if (btnClearMem) btnClearMem.style.display = canEditTab3 ? 'inline-flex' : 'none';
 
-      // 觸發自適應欄位顯示與標題切換
+      
       handleMemTypeChange();
 
-      // 6. 總部專屬：展開經銷商全部註冊資料與證照審核更新區
+      
       populateHqDistAuditSection(item, isHQUser && isDistMember, canEditTab3);
 
-      // 7. 總部專屬：寄發通知信按鈕（僅總部人員且具備編輯權限才顯示）
+      
       const btnOpenMail = document.getElementById('btnOpenMemSupplementMail');
       const mailPanel = document.getElementById('memSupplementMailPanel');
       if (mailPanel) mailPanel.classList.remove('active');
@@ -17049,7 +17100,7 @@
   let activeHqAuditCleanSignatureDataUrl = '';
   const signatureCleanCacheMap = new Map();
 
-  // 像素級簽名圖檔去背轉純白引擎（自動處理透明底與 Drive 黑底縮圖，還原純白底＋深墨筆跡）
+  
   function processSignatureImageToCleanWhiteBg(srcUrl) {
     return new Promise(function(resolve) {
       if (!srcUrl) {
@@ -17074,7 +17125,7 @@
           const imgData = ctx.getImageData(0, 0, w, h);
           const d = imgData.data;
 
-          // 統計全圖深黑不透明像素比例，精準判定是否為黑底簽名圖
+          
           let darkOpaqueCount = 0;
           let sampledPixels = 0;
           for (let p = 0; p < d.length; p += 16) {
@@ -17092,7 +17143,7 @@
             const a = d[i + 3];
 
             if (isBlackBgImage) {
-              // 黑底圖檔去背：純黑背景 pixel 轉純白 #FFFFFF，原本暗藍筆跡 (#0F172A, R=15,G=23,B=42) 增強為清晰深炭黑
+              
               const maxChannel = Math.max(r, g, b);
               const luma = 0.299 * r + 0.587 * g + 0.114 * b;
               if (maxChannel <= 8 && luma <= 5) {
@@ -17101,7 +17152,7 @@
                 d[i + 2] = 255;
                 d[i + 3] = 255;
               } else {
-                // 放大筆跡訊號（原筆跡 B 通道約 20~42），讓筆劃清楚銳利
+                
                 const signal = Math.max(maxChannel - 6, luma - 4);
                 const inkAlpha = Math.min(1, Math.max(0.25, signal / 28));
                 d[i] = Math.round(255 - inkAlpha * (255 - 15));
@@ -17110,7 +17161,7 @@
                 d[i + 3] = 255;
               }
             } else {
-              // 透明背景 PNG：與純白底色 #FFFFFF 混合並加深半透明抗鋸齒筆跡
+              
               const alphaNorm = a / 255;
               if (alphaNorm < 0.02) {
                 d[i] = 255;
@@ -17156,7 +17207,7 @@
         const fileId = (idMatch && idMatch[1]) ? idMatch[1] : '';
         const driveThumbCorsUrl = fileId ? ('https://drive.google.com/thumbnail?id=' + fileId + '&sz=w1000') : srcUrl;
 
-        // 優先直接透過支援 CORS 的 Drive 縮圖端點秒速去背，若失敗再備援調用後端提取原圖
+        
         tryLoadWithCors(driveThumbCorsUrl, function() {
           apiCall('getSignatureImageBase64', { fileUrl: srcUrl }).then(function(res) {
             if (res && res.status === 'success' && res.data && res.data.dataUrl) {
@@ -17177,7 +17228,7 @@
     toggleDistSelfCompanyFields(newIdentityVal);
 
     if (!isCompany) {
-      // 公司轉個人：自動撤銷清除公司營登文件、公司大小章與公司抬頭／統編／負責人欄位
+      
       ['distSelfCompanyTitle', 'distSelfCompanyTaxId', 'distSelfCompanyOwner'].forEach(function(id) {
         const el = document.getElementById(id);
         if (el) el.value = '';
@@ -17245,7 +17296,7 @@
       }
     });
 
-    // 若後端已有更完整的歷史訂單統計，取較大值互補
+    
     const serverAudit = memberObj.thresholdAudit || {};
     if (Number(serverAudit.totalPurchaseAmt || 0) > totalPurchaseAmt) {
       totalPurchaseAmt = Number(serverAudit.totalPurchaseAmt || 0);
@@ -17300,7 +17351,7 @@
     const metSelect = document.getElementById('hqAuditThresholdMet');
     if (!memberObj) return;
 
-    // 首次入會金額與是否達標：預設帶入 300000 與「是」，若已儲存過手填紀錄則還原該紀錄（皆可編輯）
+    
     const savedNote = String(memberObj.thresholdNote || '').trim();
     const amtMatch = savedNote.match(/首購金額:\s*(\d+)/);
     const metMatch = savedNote.match(/達標:\s*(是|否)/);
@@ -17504,7 +17555,7 @@
       }
     });
 
-    // 合約簽署狀態與簽名圖檔解析（自動執行黑底／透明去背轉純白底）
+    
     activeHqAuditCleanSignatureDataUrl = '';
     const rawContract = String(item.contractSigned || '').trim();
     const contractLines = rawContract.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
@@ -17647,7 +17698,7 @@
     }
   }
 
-  let activeMailModalMode = 'supplement'; // 'supplement' | 'welcome'
+  let activeMailModalMode = 'supplement'; 
 
   function toggleMemSupplementMailPanel(forceState) {
     const panel = document.getElementById('memSupplementMailPanel');
@@ -17836,11 +17887,11 @@
       bodyEl.placeholder = '請輸入信件內容，或點選右上角星芒圖示進行解析';
     }
 
-    // 僅開啟寄信懸浮視窗，不自動進入 AI 解析，待使用者手動輸入或按下右上角解析按鈕才解析
+    
     toggleMemSupplementMailPanel(true);
   }
 
-  // 卡片底部 Email Icon：先儲存前端變更並同步更新試算表，再開啟寄信懸浮視窗（不自動解析）
+  
   function openEmailComposeModal() {
     if (!isHeadquartersUser() || !canEditTab('tab3')) return;
     const rowId = Number(document.getElementById('editMemRowId')?.value || window._activeMailTargetRowId || 0);
@@ -17924,7 +17975,7 @@
       : '已同步最新資料，請填寫或點選右上角星芒解析');
   }
 
-  // 追溯所有上線推薦人階層（一代、二代、三代...完整列出推薦人編號與姓名）
+  
   function buildFullReferrerHierarchyText(memberObj) {
     const members = Array.isArray(memberCache) ? memberCache : [];
     const lines = [];
@@ -17958,7 +18009,7 @@
     return lines.join('\n');
   }
 
-  // 狀態切換為「有效」並開啟信封或儲存後，帶入資格開通通知信
+  
   function openDistributorWelcomeMailModal(memberObj) {
     if (!isHeadquartersUser() || !canEditTab('tab3') || !memberObj) return;
     activeMailModalMode = 'welcome';
@@ -18104,7 +18155,7 @@ Namis 妍之馨會員中心 敬上`;
       ? `· 狀態確認：有效\n· 寄發經銷商資格開通確認信（寄件人：${senderName} → ${recipientEmail}）`
       : `· 狀態變更：${(idx !== -1 ? memberCache[idx].status : '審核中')} → 補件中\n· 寄發資料確認與補件通知信（寄件人：${senderName} → ${recipientEmail}）`;
 
-    // 0ms 樂觀 UI：立即套用所有前端編輯內容、更新狀態為「補件中」或「有效」、關閉彈窗與表單並重繪清單
+    
     if (idx !== -1) {
       const prevLog = String(memberCache[idx].memLog || '').trim();
       const mergedLog = prevLog ? `${prevLog}\n\n${optimisticLogHeader}\n${optimisticLogLine}` : `${optimisticLogHeader}\n${optimisticLogLine}`;
@@ -18235,7 +18286,7 @@ Namis 妍之馨會員中心 敬上`;
     const isVip = (memberType === 'VIP會員');
     const expiryVal = (document.getElementById('memExpiryDate')?.value || '').trim();
 
-    // 依選擇的類型分流寫入試算表對應欄位：經銷商寫入 distExpiry (L欄)，VIP寫入 vipExpiry (J欄)
+    
     let vipExpiry = "";
     let distExpiry = "";
     let vipTime = "";
@@ -18360,7 +18411,7 @@ Namis 妍之馨會員中心 敬上`;
       });
     }
 
-    // 鎖定跨裝置輪詢 8 秒，確保樂觀 UI 狀態與到期日在試算表寫盤完成前絕不被舊輪詢覆蓋
+    
     globalSyncMutationLockUntil = Date.now() + 8000;
     lastMemVersionToken = '';
 
@@ -18431,9 +18482,9 @@ Namis 妍之馨會員中心 敬上`;
   }
 
 
-  // ==========================================
-  // 分頁 4：訂單管理全端常態定義（全局固化防禦，確保永遠不遺失報錯）
-  // ==========================================
+  
+  
+  
   const ORDER_STATUSES = [
     { name: '選購', code: '01', color: '#64748B' },
     { name: '下訂', code: '02', color: '#D97706' },
@@ -18447,7 +18498,7 @@ Namis 妍之馨會員中心 敬上`;
   const CANCEL_STATUS = { name: '取消', code: '09', color: '#EF4444' };
   const ALL_ORDER_STATUS_LIST = [...ORDER_STATUSES, CANCEL_STATUS];
 
-  // 雙重保險：掛載至 window 全域環境，杜絕任何局部作用域問題
+  
   window.ORDER_STATUSES = ORDER_STATUSES;
   window.CANCEL_STATUS = CANCEL_STATUS;
   window.ALL_ORDER_STATUS_LIST = ALL_ORDER_STATUS_LIST;
@@ -18473,7 +18524,7 @@ Namis 妍之馨會員中心 敬上`;
         renderOrderList();
         renderLogisticsPendingBoard();
 
-        // 核心連動：若當前正位於總覽分頁，資料載入完成即刻重新渲染儀表板
+        
         const tab6 = document.getElementById('tab6');
         if (tab6 && tab6.classList.contains('active')) {
           initDashboardDatePickers();
@@ -18547,7 +18598,7 @@ Namis 妍之馨會員中心 敬上`;
 
     const bloodline = getDistributorBloodline();
     const filtered = orderCache.filter(item => {
-      // 🌟 血緣過濾：僅顯示歸屬於自身血緣網絡之訂單
+      
       if (!bloodline.isHQ) {
         const memMatch = (memberCache || []).find(m => String(m.memberId || '').trim() === String(item.memberId || '').trim());
         const refId = item.referrerId || item.memberLineId || (memMatch ? (memMatch.lineId || memMatch.referrerId) : '');
@@ -18558,7 +18609,7 @@ Namis 妍之馨會員中心 敬上`;
       if (targetStatus && item.status !== targetStatus) return false;
       if (!kw) return true;
 
-      // 完整比對「訂單管理」工作表該訂單所有列的 34 欄所有內容 (含金額、時段、成份、地址、商品、日誌等)
+      
       let rowText = item._raw || '';
       if (!rowText) {
         const orderValues = Object.values(item).filter(v => v !== null && v !== undefined && typeof v !== 'object').join(' ');
@@ -18578,10 +18629,10 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 防禦性讀取：確保下拉選單陣列永遠存在，永不拋出 ReferenceError
+    
     const availableStatusList = window.ALL_ORDER_STATUS_LIST || ALL_ORDER_STATUS_LIST || [];
 
-    // 訂單卡片標題列直覺顯示購物會員編號（唯讀保護不可改）
+    
     container.innerHTML = filtered.map((order, idx) => {
       if (!order.orderId) {
         order.orderId = 'BUY-ROW-' + ((order._rowIds && order._rowIds[0]) ? order._rowIds[0] : (idx + 1));
@@ -18642,7 +18693,7 @@ Namis 妍之馨會員中心 敬上`;
     }).join('');
   }
 
-  // 訂單內部編輯狀態追蹤變數
+  
   let currentOrderItemsWorkingCopy = [];
   let currentOrderDeletedRowIds = [];
   let currentOrderAddedItems = [];
@@ -18812,7 +18863,7 @@ Namis 妍之馨會員中心 敬上`;
       const isUnlocked = isOrderItemUnlocked;
       const isBundle = Boolean(it.productId && String(it.productId).startsWith('BUNDLE:'));
 
-      // 組合套組配方解析引擎：解析出套組內各單品之進貨編號與件數
+      
       let bundleSubItemsHtml = '';
       if (isBundle) {
         const rawRecipe = String(it.productId).replace('BUNDLE:', '').trim();
@@ -18851,7 +18902,7 @@ Namis 妍之馨會員中心 敬上`;
         `;
       }
 
-      // 賈伯斯純淨美學：完全排除成份，聚焦「進貨編號、商品名稱、數量」
+      
       const lockedHtml = `
         <div class="sealed-product-card" style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
           <!-- 頂部：品名 + 編號晶片列 -->
@@ -18897,7 +18948,7 @@ Namis 妍之馨會員中心 敬上`;
         </div>
       `;
 
-      // 解鎖編輯模式（同步拿掉成份輸入框，聚焦進貨編號、數量與價格）
+      
       const unlockedHtml = `
         <div class="sealed-product-card unlocked" data-item-id="${it._rowId}">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -19007,7 +19058,7 @@ Namis 妍之馨會員中心 敬上`;
       setVal('editOrderTimeSlot', order.receiverTimeSlot || '09:00-11:30');
       setVal('editOrderNotes', order.notes || '');
 
-      // 重置手風琴子區塊：預設皆先收合
+      
       ['subSecItems', 'subSecShipping', 'subSecLogs'].forEach(secId => {
         const sec = document.getElementById(secId);
         if (sec) sec.classList.remove('open');
@@ -19015,7 +19066,7 @@ Namis 妍之馨會員中心 敬上`;
         if (iconSub) iconSub.className = 'ph ph-caret-down';
       });
 
-      // 初始化商品內部編輯複本與封印狀態
+      
       currentOrderItemsWorkingCopy = JSON.parse(JSON.stringify(order.items || []));
       currentOrderDeletedRowIds = [];
       currentOrderAddedItems = [];
@@ -19026,13 +19077,13 @@ Namis 妍之馨會員中心 敬上`;
       const panel = document.getElementById('orderAddItemPanel');
       if (panel) panel.style.display = 'none';
 
-      // 1. 動態渲染流程圖（數字 100% 顯現＋第 10 態取消高亮）
+      
       const stepperSlot = document.getElementById('orderFormStepperSlot');
       if (stepperSlot) {
         stepperSlot.innerHTML = getOrderStepperHtml(order.status || '選購');
       }
 
-      // 2. 渲染購物人會員編號與資訊（含統編發票抬頭與統一編號一鍵複製卡）
+      
       const buyerBox = document.getElementById('orderBuyerProfileBox');
       if (buyerBox) {
         const hasTaxInv = Boolean(
@@ -19084,10 +19135,10 @@ Namis 妍之馨會員中心 敬上`;
         `;
       }
 
-      // 3. 渲染商品清單（預設純檢視・支援解鎖增刪改）
+      
       renderOrderItemsInForm();
 
-      // 4. 渲染後台修改日誌（AH 欄：依時間近到遠由上至下排列）
+      
       renderGenericLogBox('orderFormLogView', order.orderLog || '');
     }
 
@@ -19117,7 +19168,7 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 檢視權限下僅允許修改訂單狀態，直接調用狀態即時更新 API 並防止修改其餘欄位
+    
     if (tab4Perm === 'view') {
       const targetOrd = orderCache.find(function(x) { return x.orderId === orderId; });
       const newStatus = document.getElementById('editOrderStatus').value;
@@ -19142,7 +19193,7 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 若商品處於解鎖狀態，同步抓取輸入欄位數值至 workingCopy
+    
     if (isOrderItemUnlocked) {
       document.querySelectorAll('#orderFormItemsList .sealed-product-card.unlocked').forEach(card => {
         const itemId = card.getAttribute('data-item-id');
@@ -19159,13 +19210,13 @@ Namis 妍之馨會員中心 敬上`;
       });
     }
 
-    // 準備後端同步 Payload（包含既有更新、刪除列號、新追加品項）
+    
     const currentDist = getActiveDistributorSession();
     const payload = {
       orderId: orderId,
       _rowIds: rowIds,
-      operatorId: currentDist.memberId || 'TW-NAMIS',       // 🌟 登入之經銷編號
-      operatorName: currentDist.memberName || '經銷夥伴',  // 🌟 經銷商姓名
+      operatorId: currentDist.memberId || 'TW-NAMIS',       
+      operatorName: currentDist.memberName || '經銷夥伴',  
       status: document.getElementById('editOrderStatus').value,
       payMethod: document.getElementById('editOrderPayMethod').value.trim(),
       receiverName: document.getElementById('editOrderReceiverName').value.trim(),
@@ -19178,7 +19229,7 @@ Namis 妍之馨會員中心 敬上`;
       addedItems: currentOrderItemsWorkingCopy.filter(x => x.isNew)
     };
 
-    // 樂觀 UI：先更新本地快取並重繪畫面
+    
     const targetIdx = orderCache.findIndex(x => x.orderId === orderId);
     const backupCache = JSON.parse(JSON.stringify(orderCache));
 
@@ -19198,7 +19249,7 @@ Namis 妍之馨會員中心 敬上`;
       orderCache[targetIdx].totalAmount = currentOrderItemsWorkingCopy.reduce((s, it) => s + (Number(it.subtotal) || 0), 0);
     }
 
-    // 原地微互動：按鈕轉圈圈
+    
     btn.disabled = true;
     btn.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="font-size: 20px;"></i>';
     if (statusEl) statusEl.innerText = "背景同步與寫入日誌中...";
@@ -19241,7 +19292,7 @@ Namis 妍之馨會員中心 敬上`;
     const spinner = document.getElementById(`status-spinner-${orderId}`);
     if (spinner) spinner.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="color: var(--accent); font-size: 16px;"></i>';
 
-    // 1. 樂觀 UI：訂單卡片徽章即時響應
+    
     target.status = newStatus;
     const card = document.getElementById(`order-card-${orderId}`);
     if (card) {
@@ -19256,7 +19307,7 @@ Namis 妍之馨會員中心 敬上`;
       stepperSlot.innerHTML = getOrderStepperHtml(newStatus);
     }
 
-    // 2. 💥 跨表連動：訂單狀態一變，立刻同步修正物流快取並重繪物流區畫面
+    
     if (typeof logisticsCache !== 'undefined' && Array.isArray(logisticsCache)) {
       const cleanOrderId = String(orderId).replace(/\s+/g, '');
       logisticsCache.forEach(l => {
@@ -19276,12 +19327,12 @@ Namis 妍之馨會員中心 敬上`;
           }
         }
       });
-      // 0 秒立即重繪物流工作台與配貨歷史清單
+      
       if (typeof renderLogisticsPendingBoard === 'function') renderLogisticsPendingBoard();
       if (typeof renderLogisticsList === 'function') renderLogisticsList();
     }
 
-    // 3. 背景同步後端試算表（雙向更新訂單管理與物流管理）
+    
     try {
       const currentDist = getActiveDistributorSession();
       const res = await apiCall('updateOrderStatusInstant', {
@@ -19289,8 +19340,8 @@ Namis 妍之馨會員中心 敬上`;
         orderId: orderId,
         status: newStatus,
         oldStatus: oldStatus,
-        operatorId: currentDist.memberId || 'TW-NAMIS',      // 🌟 經銷編號
-        operatorName: currentDist.memberName || '經銷夥伴' // 🌟 經銷商姓名
+        operatorId: currentDist.memberId || 'TW-NAMIS',      
+        operatorName: currentDist.memberName || '經銷夥伴' 
       });
 
       if (res && res.status === 'success') {
@@ -19320,13 +19371,13 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // ==========================================
-  // 分頁 5：物流管理全端互動（按鈕原位顯示%數・徹底拔除全螢幕遮罩大轉圈・純線條美學）
-  // ==========================================
+  
+  
+  
 
-  let expandedDispatchOrders = new Set(); // 記錄待交寄區中展開的訂單 ID
-  let expandedHistoryOrders = new Set();  // 記錄歷史配貨清單中展開的訂單 ID
-  let pickingItemImagesMap = {};          // 依「訂單ID_商品編號」記錄現場拍照照片 (最多10張)
+  let expandedDispatchOrders = new Set(); 
+  let expandedHistoryOrders = new Set();  
+  let pickingItemImagesMap = {};          
 
   function getMallOfficialImage(mallPrdId, productId) {
     if (mallPrdId && typeof mallCache !== 'undefined') {
@@ -19388,11 +19439,11 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // ==========================================
-  // 橫式 A4 1/8 雙單據預覽引擎 (移除口方框 ＋ 收件在上/寄件在下 ＋ 專屬 QR Code)
-  // ==========================================
+  
+  
+  
   function getQrCodeUrl(dataStr, size = 130) {
-    // 注入標準白色靜區 margin=2 與高辨識糾錯 ecc=M
+    
     return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=2&ecc=M&data=${encodeURIComponent(dataStr)}`;
   }
 
@@ -19413,7 +19464,7 @@ Namis 妍之馨會員中心 敬上`;
     }
 
     const items = order.items || [];
-    // 移除打勾的「口」，僅保留清晰品名、規格與數量
+    
     const itemsRowsHtml = items.map(it => `
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #F1F5F9; padding:2px 0;">
         <div style="display:flex; align-items:center; gap:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:76%;">
@@ -19527,20 +19578,20 @@ Namis 妍之馨會員中心 敬上`;
     if (modal) modal.classList.add('active');
   }
 
-  // ==========================================
-  // 相機即時 QR Code 掃描與狀態流轉引擎
-  // 1. 掃描 PICK:BUY-xxx ➔ 轉出貨
-  // 2. 掃描 SHIP:BUY-xxx:OUT-xxx ➔ 彈出核驗確認 ➔ 轉配貨
-  // ==========================================
+  
+  
+  
+  
+  
   let qrScanStream = null;
   let qrScanTimer = null;
   let pendingDispatchConfirmData = null;
-  let currentScanMode = 'AUTO';              // 'AUTO' 自動辨識左右雙碼（轉出貨 / 轉配送）
-  let checkedDispatchParcels = new Set();    // 記錄待配送中已勾選的包裹 ID
+  let currentScanMode = 'AUTO';              
+  let checkedDispatchParcels = new Set();    
 
-  // ==========================================
-  // 現場相機連續掃描流水線（自動復位・無縫連續掃描・雙向流轉智慧偵測）
-  // ==========================================
+  
+  
+  
   let isQrScanningActive = false;
   let isQrScanCooldown = false;
   let lastProcessedQrCode = null;
@@ -19609,7 +19660,7 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 冷卻期間暫緩探測，保護畫面回饋，但定時器持續守候下一循環
+    
     if (isQrScanCooldown) {
       qrScanTimer = setTimeout(runActiveQrFrameDecodeLoop, 120);
       return;
@@ -19669,7 +19720,7 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 若鏡頭持續停留在 2.5 秒內剛掃描過的同一條碼上，不重複震動，但保持定時器運轉
+    
     if (rawCode === lastProcessedQrCode && (Date.now() - lastProcessedQrTime < 2500)) {
       if (isQrScanningActive) qrScanTimer = setTimeout(runActiveQrFrameDecodeLoop, 200);
       return;
@@ -19681,10 +19732,10 @@ Namis 妍之馨會員中心 敬上`;
       try { navigator.vibrate([60, 40, 60]); } catch(e) {}
     }
 
-    // 執行業務流轉與狀態回饋呈現
+    
     handleContinuousQrProcess(rawCode);
 
-    // 1.5 秒後準時恢復等待掃碼狀態（瞄準框復位藍色、重置等待提示）
+    
     setTimeout(() => {
       const reticle = document.querySelector('.qr-reticle');
       if (reticle) {
@@ -19749,9 +19800,9 @@ Namis 妍之馨會員中心 敬上`;
 
     const cleanRaw = String(codeText).trim();
 
-    // ==========================================
-    // 路徑 A：掃描左側撿貨條碼 (PICK:BUY-xxx) -> 轉為「出貨」
-    // ==========================================
+    
+    
+    
     if (cleanRaw.startsWith('PICK:')) {
       const targetOrderId = cleanRaw.replace('PICK:', '').trim();
       const ord = (orderCache || []).find(o => o.orderId === targetOrderId);
@@ -19785,10 +19836,10 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // ==========================================
-    // 路徑 B：掃描右側託運條碼 (SHIP:BUY-xxx:OUT-xxx) -> 轉為「配送」
-    // 支援「出貨區 -> 配送」以及「撿貨區（收款）免轉出貨直接 -> 配送」
-    // ==========================================
+    
+    
+    
+    
     if (cleanRaw.startsWith('SHIP:')) {
       const parts = cleanRaw.split(':');
       const targetOrderId = (parts[1] || '').trim();
@@ -19826,7 +19877,7 @@ Namis 妍之馨會員中心 敬上`;
     setFeedback('error', '異常：非系統單據條碼格式', cleanRaw);
   }
 
-  // 關閉相機（只有手動點右上角 X 才會觸發）
+  
   function stopQrCodeScanner() {
     isQrScanningActive = false;
     isQrScanCooldown = false;
@@ -19843,7 +19894,7 @@ Namis 妍之馨會員中心 敬上`;
     if (modal) modal.classList.remove('active');
   }
 
-  // 點擊出貨單一鍵穿透跳轉至訂單管理頁（單獨搜尋並展開查閱/編輯）
+  
   function jumpToOrderDetail(orderId) {
     if (!orderId) return;
     switchTab('tab4');
@@ -19858,7 +19909,7 @@ Namis 妍之馨會員中心 敬上`;
     showToast(`已跳轉至訂單 ${orderId} 詳細資訊`);
   }
 
-  // 備援照片手動解析
+  
   function handleQrPhotoFile(input) {
     const file = input.files && input.files[0];
     if (!file) return;
@@ -19894,7 +19945,7 @@ Namis 妍之馨會員中心 敬上`;
     input.value = '';
   }
 
-  // 包裹手動勾選切換
+  
   function toggleParcelSelection(outId) {
     if (checkedDispatchParcels.has(outId)) {
       checkedDispatchParcels.delete(outId);
@@ -19904,7 +19955,7 @@ Namis 妍之馨會員中心 敬上`;
     renderLogisticsPendingBoard();
   }
 
-  // 1. 批量確認出貨（收款 ➔ 出貨，打包進入待交寄）
+  
   async function batchPackCheckedOrders() {
     const ordersToPack = pickingOrdersQueue.filter(pOrder => {
       const active = pOrder.items.filter(it => !it.isPacked);
@@ -19936,7 +19987,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 2. 批量確認進入配貨（出貨 ➔ 配送，出庫進入完成配貨）
+  
   async function batchDispatchCheckedParcels() {
     if (checkedDispatchParcels.size === 0) {
       showToast('請先掃碼外箱或手動勾選欲配貨的包裹！');
@@ -19971,7 +20022,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 直接出庫進入配送（一個訂單一個包裹・所有品項一體配送）
+  
   async function executeDirectDispatch(orderId, outId) {
     if (!orderId) return;
 
@@ -19984,7 +20035,7 @@ Namis 妍之馨會員中心 敬上`;
 
     const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
     
-    // 💥 將該訂單所屬的所有商品品項全部統一包裹編號與配送時間
+    
     let matchedCount = 0;
     (logisticsCache || []).forEach(l => {
       if (l.orderId === orderId) {
@@ -19995,7 +20046,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 移除殘留空殼 row (避免出現 進貨:- 架號:-)
+    
     logisticsCache = (logisticsCache || []).filter(l => !(l.orderId === orderId && !l.productId && !l.mallPrdId && matchedCount > 1));
 
     if (matchedCount === 0) {
@@ -20120,7 +20171,7 @@ Namis 妍之馨會員中心 敬上`;
     }
 
     try {
-      // 1. 0ms 樂觀連動更新本地快取為「配送 (配貨)」
+      
       if (orderCache) {
         const target = orderCache.find(o => o.orderId === orderId);
         if (target) target.status = '配送';
@@ -20132,7 +20183,7 @@ Namis 妍之馨會員中心 敬上`;
       renderLogisticsList();
       if (typeof renderOrderList === 'function') renderOrderList();
 
-      // 2. 背景非同步同步試算表
+      
       const payload = {
         orderId: orderId,
         outId: outId,
@@ -20198,21 +20249,21 @@ Namis 妍之馨會員中心 敬上`;
     if (modal) modal.classList.remove('active');
   }
 
-  // 1. 待交寄隊列與收款訂單「自動直接進入撿貨區」
+  
   function renderLogisticsPendingBoard() {
     const dispatchContainer = document.getElementById('logisticsDispatchBoardContainer');
     const dispatchCountEl = document.getElementById('pendingDispatchCount');
 
-    // 抓取已生成出貨包 OUT- 但尚未完成交寄的訂單清單
+    
     const pendingDispatchOrderIds = new Set(
       logisticsCache
         .filter(l => l.outId && String(l.outId).trim() !== '' && (!l.shipTime || String(l.shipTime).trim() === ''))
         .map(l => String(l.orderId).trim())
     );
 
-    // ========================================================
-    // 💥 核心直通升級：凡狀態為「收款」之訂單，100% 自動直入撿貨區！(綁定血緣防護)
-    // ========================================================
+    
+    
+    
     const bloodline = getDistributorBloodline();
     const paidOrders = orderCache.filter(o => {
       if (!bloodline.isHQ) {
@@ -20226,7 +20277,7 @@ Namis 妍之馨會員中心 敬上`;
       return (st === '收款') && !isAlreadyPacked;
     });
 
-    // 將收款訂單同步注入 pickingOrdersQueue（含統編發票資訊）
+    
     paidOrders.forEach(order => {
       const hasTaxInv = Boolean(
         order.needTaxInvoice ||
@@ -20282,12 +20333,12 @@ Namis 妍之馨會員中心 敬上`;
       });
     });
 
-    // 清除已不在收款狀態或已打包的隊列項目
+    
     pickingOrdersQueue = pickingOrdersQueue.filter(pq => {
       return paidOrders.some(po => po.orderId === pq.orderId);
     });
 
-    // 待交寄清單渲染（排除已進入配送之訂單，嚴格綁定血緣防護）
+    
     const dispatchOrders = orderCache.filter(o => {
       if (!bloodline.isHQ) {
         const memMatch = (memberCache || []).find(m => String(m.memberId || '').trim() === String(o.memberId || '').trim());
@@ -20407,7 +20458,7 @@ Namis 妍之馨會員中心 敬上`;
     renderLogisticsPendingBoard();
   }
 
-  // 待交寄退回待撿貨（修復 outId 參數傳遞，零延遲指示試算表工作表欄位連動）
+  
   async function rollbackDispatchOrder(orderId, outId = '', btnEl = null) {
     if (!orderId) return;
 
@@ -20420,7 +20471,7 @@ Namis 妍之馨會員中心 敬上`;
       btn.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="font-size:16px;"></i>';
     }
 
-    // 0ms 樂觀更新前端看盤
+    
     if (typeof orderCache !== 'undefined' && Array.isArray(orderCache)) {
       const target = orderCache.find(o => String(o.orderId) === String(orderId));
       if (target) target.status = '收款';
@@ -20436,7 +20487,7 @@ Namis 妍之馨會員中心 敬上`;
       expandedDispatchOrders.delete(orderId);
     }
 
-    // 零延遲回饋試算表連動欄位
+    
     notifySheetSyncStatus('訂單管理 & 物流管理', '狀態轉回「收款」，已清空出貨編號');
     renderLogisticsPendingBoard();
 
@@ -20467,7 +20518,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 單一包裹退回（同步套用雙規格相容與即時重整）
+  
   async function rollbackParcelDispatch(outId, orderId, btnEl) {
     if (!outId) return;
 
@@ -20529,7 +20580,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 2. 導入撿貨區：綁定商城上架標準照
+  
   async function addOrderToPickingStation(orderId) {
     const order = orderCache.find(x => x.orderId === orderId);
     if (!order) return;
@@ -20552,10 +20603,10 @@ Namis 妍之馨會員中心 敬上`;
         imageUrl: mallOfficialImg,
         targetQty: Number(it.buyQty) || 1,
         pickedQty: 0,
-        isChecked: false, // 初始為待打勾狀態
+        isChecked: false, 
         isPacked: false,
-        isMatched: null,  // 初始：null 代表「待核驗」
-        isNormal: null,   // 初始：null 代表「待檢驗」
+        isMatched: null,  
+        isNormal: null,   
         guideTip: '請拍照或上傳照片，確認後點擊「執行 AI 辨識」或勾選打包',
         verifyLog: ''
       };
@@ -20596,7 +20647,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 3. 渲染撿貨工作台：全線條圖示 ＋ A4 1/8 預覽 ＋ 實拍即完成防作弊
+  
   function renderPickingStationUI() {
     const container = document.getElementById('pickingStationContainer');
     const countEl = document.getElementById('pickingQueueCount');
@@ -20726,7 +20777,7 @@ Namis 妍之馨會員中心 敬上`;
     }).join('<div class="picking-order-dashed-divider"></div>');
   }
 
-  // 更新撿貨品項的人工填寫狀態
+  
   function updatePickingItemState(orderId, idx) {
     const ord = pickingOrdersQueue.find(x => x.orderId === orderId);
     if (!ord || !ord.items[idx]) return;
@@ -20739,7 +20790,7 @@ Namis 妍之馨會員中心 敬上`;
     if (anomalyEl) it.anomalyNote = anomalyEl.value;
   }
 
-  // 現場攝影直拍 (強制鎖定相機 capture="environment"，防作弊上傳，照片上傳即算完成撿貨)
+  
   function startDirectPhotoCapture(orderId, itemIndex) {
     let input = document.getElementById('pickingBottleCameraInput');
     if (!input) {
@@ -20749,10 +20800,10 @@ Namis 妍之馨會員中心 敬上`;
       input.style.display = 'none';
       document.body.appendChild(input);
     }
-    // 嚴格防作弊：強制鎖定 capture="environment"，禁止相簿上傳
+    
     input.accept = 'image/*';
     input.setAttribute('capture', 'environment');
-    input.removeAttribute('multiple'); // 攝影直拍單次拍取確認
+    input.removeAttribute('multiple'); 
 
     input.onchange = function() {
       const files = Array.from(this.files);
@@ -20769,7 +20820,7 @@ Namis 妍之馨會員中心 敬上`;
         if (pickingItemImagesMap[key].length < 10) {
           pickingItemImagesMap[key].push(e.target.result);
 
-          // 💥 有拍照存證即算完成撿貨！
+          
           it.isChecked = true;
           it.isMatched = true;
           it.isNormal = true;
@@ -20779,7 +20830,7 @@ Namis 妍之馨會員中心 敬上`;
           renderPickingStationUI();
           showToast(`照片存證成功！商品 [${it.productName}] 撿貨完成`);
 
-          // 背景非同步同步試算表
+          
           apiCall('recordLogisticsPickingVerify', {
             orderId: orderId,
             productId: it.productId,
@@ -20820,7 +20871,7 @@ Namis 妍之馨會員中心 敬上`;
     showToast('照片順序已調整');
   }
 
-  // 零延遲試算表工作表連動指示器
+  
   function notifySheetSyncStatus(sheetName, columnsInfo) {
     const statusEl = document.getElementById('logisticsRefreshStatus');
     if (statusEl) {
@@ -20830,7 +20881,7 @@ Namis 妍之馨會員中心 敬上`;
     showToast(`[${sheetName}] ${columnsInfo} 已即時同步試算表`);
   }
 
-  // 暫存商品檢視紀錄（零延遲樂觀響應 + 精準回饋試算表連動欄位）
+  
   async function saveItemInspectionRecord(orderId, idx) {
     const ord = pickingOrdersQueue.find(x => x.orderId === orderId);
     if (!ord || !ord.items[idx]) return;
@@ -20838,7 +20889,7 @@ Namis 妍之馨會員中心 敬上`;
     updatePickingItemState(orderId, idx);
     const key = `${orderId}_${it.productId}`;
 
-    // 0ms 樂觀通知
+    
     notifySheetSyncStatus('物流管理', 'H,I,J,K,L,M 欄已連動寫入');
 
     try {
@@ -20862,13 +20913,13 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 勾選切換（100% 樂觀 UI：0 秒瞬切狀態，零延遲指示試算表工作表更新）
+  
   function toggleItemPackingCheck(orderId, itemIndex) {
     const ord = pickingOrdersQueue.find(x => x.orderId === orderId);
     if (!ord || !ord.items[itemIndex]) return;
     const it = ord.items[itemIndex];
 
-    // 1. 0ms 立即變更狀態
+    
     it.isChecked = !it.isChecked;
 
     if (it.isChecked) {
@@ -20884,10 +20935,10 @@ Namis 妍之馨會員中心 敬上`;
       showToast('已取消此品項勾選');
     }
 
-    // 2. 0ms 瞬間重繪工作台畫面
+    
     renderPickingStationUI();
 
-    // 3. 背景非同步向試算表記錄
+    
     if (it.isChecked) {
       const key = `${orderId}_${it.productId}`;
       apiCall('recordLogisticsPickingVerify', {
@@ -20925,18 +20976,18 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 全域掃描截圖狀態機
+  
   let cropState = {
     img: null,
     rotation: 0,
-    targetType: null, // 'bottle' 或 'dispatchReceipt'
+    targetType: null, 
     orderId: null,
     itemIdx: null,
     outId: null,
     box: { x: 0.05, y: 0.05, w: 0.9, h: 0.9 }
   };
 
-  // 免裁切！點擊相機拍照或選擇照片後，自動壓縮並直接啟動 AI 辨識
+  
   function startBottleScan(orderId, itemIndex) {
     activeScanOrderId = orderId;
     activeScanItemIdx = itemIndex;
@@ -20968,7 +21019,7 @@ Namis 妍之馨會員中心 敬上`;
     reader.onload = function(e) {
       const img = new Image();
       img.onload = function() {
-        // 背景自動等比縮放：最大邊長 1000px，既能保留高精度文字，又不會導致 GAS 通訊超載
+        
         const maxDim = 1000;
         let w = img.width;
         let h = img.height;
@@ -20995,7 +21046,7 @@ Namis 妍之馨會員中心 敬上`;
         targetItem.guideTip = '照片已就位！正在自動比對商品特徵與外觀完好度...';
         renderPickingStationUI();
 
-        // 核心體驗：零裁切、零等待！照片就位立刻自動呼叫 AI 辨識
+        
         runAiAnalyzeForItem(orderId, itemIndex);
       };
       img.src = e.target.result;
@@ -21018,12 +21069,12 @@ Namis 妍之馨會員中心 敬上`;
       input.style.display = 'none';
       document.body.appendChild(input);
     }
-    input.removeAttribute('capture'); // 同樣支援手機原生彈出拍照或相簿
+    input.removeAttribute('capture'); 
     input.onchange = function() { handlePhotoToScanCropModal(this); };
     input.click();
   }
 
-  // 接收拍照/選圖並開啟 Google Drive 級邊界確認截圖器
+  
   function handlePhotoToScanCropModal(input) {
     const file = input.files && input.files[0];
     if (!file) return;
@@ -21147,7 +21198,7 @@ Namis 妍之馨會員中心 敬上`;
     const cropW = Math.round(cropState.box.w * srcCanvas.width);
     const cropH = Math.round(cropState.box.h * srcCanvas.height);
 
-    // 智能等比縮小：限制最大長邊為 1000px，既能保留高精度文字細節，又可縮減 80% 資料傳輸量防逾時
+    
     let targetW = Math.max(10, cropW);
     let targetH = Math.max(10, cropH);
     const maxDim = 1000;
@@ -21187,7 +21238,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 待交寄配送單 AI 即時核驗與匹配引擎
+  
   async function runDispatchReceiptMatch(orderId, outId, receiptBase64) {
     const order = orderCache.find(x => x.orderId === orderId);
     if (!order) return;
@@ -21218,7 +21269,7 @@ Namis 妍之馨會員中心 敬上`;
 
         if (isMatched) {
           showToast(`✅ 單據比對相符！單號：${d.trackingNo || ''}，正在自動完成交寄...`);
-          // 自動填入物流資訊並完成交寄
+          
           const dispatchPayload = {
             orderId: orderId,
             outId: outId,
@@ -21235,7 +21286,7 @@ Namis 妍之馨會員中心 敬上`;
           }
         } else {
           showToast(`⚠️ 單據核驗未吻合：${d.matchReason || '單據資料與收件人不符，請複檢！'}`);
-          // 依然開啟手動檢查表單供同仁確認
+          
           openLogisticsDispatchForm(orderId, outId);
           const dispatchFld = document.getElementById('logDispatchRecord');
           if (dispatchFld) dispatchFld.value = trackingSummary;
@@ -21297,7 +21348,7 @@ Namis 妍之馨會員中心 敬上`;
     showToast('照片已就位！請點擊 AI 辨識圖示進行核驗');
   }
 
-  // 執行 AI 辨識（樂觀 UI 旗艦版：100% 跑滿即刻 0ms 瞬切狀態，試算表非同步背景靜默寫入）
+  
   async function runAiAnalyzeForItem(orderId, itemIndex) {
     const ord = pickingOrdersQueue.find(x => x.orderId === orderId);
     if (!ord || !ord.items[itemIndex]) return;
@@ -21365,7 +21416,7 @@ Namis 妍之馨會員中心 敬上`;
       const matched = (res && res.status === 'success' && res.data && res.data.matched);
       const normal = (res && res.status === 'success' && res.data && res.data.isNormal !== false);
 
-      // 1. 進度條衝上 100%（成功變綠、未吻合變紅）
+      
       if (percentText) percentText.innerText = '100%';
       if (statusText) statusText.innerText = (matched && normal) ? '比對吻合，外觀正常' : '比對未吻合';
       if (barFill) {
@@ -21373,7 +21424,7 @@ Namis 妍之馨會員中心 敬上`;
         barFill.style.background = (matched && normal) ? 'var(--success)' : 'var(--danger)';
       }
 
-      // 2. 立即賦值資料狀態
+      
       targetItem.isMatched = matched;
       targetItem.isNormal = normal;
 
@@ -21392,10 +21443,10 @@ Namis 妍之馨會員中心 敬上`;
         showToast('特徵未吻合，請更換商品再試');
       }
 
-      // 3. 💥【樂觀 UI 決定性關鍵】：0 秒瞬間重繪工作台畫面！標籤紅綠燈秒切！
+      
       renderPickingStationUI();
 
-      // 4. 【背景靜默非同步寫入】：試算表寫入作業移到背景執行，絕不阻塞前端畫面
+      
       apiCall('recordLogisticsPickingVerify', {
         orderId: orderId,
         productId: targetItem.productId,
@@ -21417,7 +21468,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 打包出貨（一個訂單一個包裹・所有不同商品完整包入同一出貨編號）
+  
   function packOrderDispatched(orderId) {
     let ord = pickingOrdersQueue.find(x => x.orderId === orderId);
     const origOrder = (orderCache || []).find(x => x.orderId === orderId) || {};
@@ -21499,7 +21550,7 @@ Namis 妍之馨會員中心 敬上`;
       btnPack.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="font-size:18px;"></i>';
     }
 
-    // 1. 同步更新本地訂單快取
+    
     if (origOrder) {
       origOrder.status = '出貨';
       origOrder.outId = outId;
@@ -21510,17 +21561,17 @@ Namis 妍之馨會員中心 敬上`;
       orderCache[orderIdx].outId = outId;
     }
 
-    // 2. 💥 精準維護物流快取：一個訂單一個包裹，絕不推入無商品的空殼 dummy row！
+    
     const existingLogItems = (logisticsCache || []).filter(l => l.orderId === orderId);
     if (existingLogItems.length > 0) {
       existingLogItems.forEach(l => {
         l.outId = outId;
         l.cargoTag = '寄貨';
       });
-      // 清除可能殘留的無商品 dummy row
+      
       logisticsCache = logisticsCache.filter(l => !(l.orderId === orderId && !l.productId && !l.mallPrdId));
     } else {
-      // 若尚無資料，依訂單內實際商品逐一建立明細，統一綁定在此單號之下
+      
       const orderItems = (origOrder.items && origOrder.items.length > 0) ? origOrder.items : itemsToPack;
       orderItems.forEach(it => {
         logisticsCache.unshift({
@@ -21549,14 +21600,14 @@ Namis 妍之馨會員中心 敬上`;
       pickingOrdersQueue = pickingOrdersQueue.filter(x => x.orderId !== orderId);
     }
 
-    // 3. 瞬間重繪所有相關畫面
+    
     renderLogisticsPendingBoard();
     if (typeof renderOrderList === 'function') renderOrderList();
     if (typeof computeAndRenderDashboard === 'function') computeAndRenderDashboard();
 
     notifySheetSyncStatus('訂單管理 & 物流管理', `狀態已轉為「出貨」，包裹 ${outId} 已打包至待交寄`);
 
-    // 4. 背景靜默非同步寫入試算表
+    
     apiCall('submitLogisticsOut', payload).then(res => {
       if (res && res.status === 'success') {
         notifySheetSyncStatus('訂單管理', `出貨資料與日誌已同步寫入`);
@@ -21571,7 +21622,7 @@ Namis 妍之馨會員中心 敬上`;
     });
   }
 
-  // 5. 開啟掃描寄貨畫面
+  
   function openLogisticsDispatchForm(orderId, outId) {
     const order = orderCache.find(x => x.orderId === orderId);
     openNewForm('logistics');
@@ -21586,7 +21637,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 6. 交寄小白單照片上傳與辨識
+  
   function handleLogisticsImageSelect(input) {
     let files = Array.from(input.files);
     if (files.length === 0) return;
@@ -21743,7 +21794,7 @@ Namis 妍之馨會員中心 敬上`;
     });
   }
 
-  // 7. 提交交寄
+  
   async function submitLogisticsData() {
     const btn = document.getElementById('btnSubmitLogistics');
     const statusEl = document.getElementById('logisticsSubmitStatus');
@@ -21809,7 +21860,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 物流配送後五態複選過濾狀態機（配送中 / 已到貨 / 已收貨 / 已退貨 / 已取消）
+  
   const LOGISTICS_POST_STATUS_CONFIG = [
     { status: '配送', label: '配送中', color: '#0D9488', bg: '#CCFBF1', border: '#14B8A6' },
     { status: '到貨', label: '已到貨', color: '#65A30D', bg: '#ECFCCB', border: '#84CC16' },
@@ -21867,7 +21918,7 @@ Namis 妍之馨會員中心 敬上`;
     renderLogisticsList();
   }
 
-  // 8. 下方配送追蹤清單（支援 配送中 / 已到貨 / 已收貨 / 已退貨 / 已取消 複選與取消過篩）
+  
   function renderLogisticsList() {
     closeForm('logistics');
     updateLogisticsStatusCapsuleUI();
@@ -21891,14 +21942,14 @@ Namis 妍之馨會員中心 敬上`;
       const cOrderId = cleanId(item.orderId);
       const ord = orderByCleanId.get(cOrderId);
 
-      // 血緣防護：非總部代表僅看自身血緣網絡之紀錄
+      
       if (!bloodline.isHQ) {
         const memMatch = (memberCache || []).find(m => String(m.memberId || '').trim() === String(item.memberId || '').trim());
         const refId = ord ? (ord.referrerId || ord.memberLineId) : (memMatch ? (memMatch.lineId || memMatch.referrerId) : '');
         if (!bloodline.hasAccess(item.memberId, refId, item.memberName)) return;
       }
 
-      // 判定對應訂單狀態（配送 / 到貨 / 收貨 / 退貨 / 取消）
+      
       let effectiveStatus = '';
       if (ord) {
         effectiveStatus = normalizeLogisticsOrderStatus(ord.status);
@@ -21914,7 +21965,7 @@ Namis 妍之馨會員中心 敬上`;
         else return;
       }
 
-      // 對於進行中正常配送單，需具備已出貨／配送紀錄；已退貨或已取消則直接納管可供過篩
+      
       if (effectiveStatus === '配送' || effectiveStatus === '到貨' || effectiveStatus === '收貨') {
         const hasShipTime = item.shipTime && String(item.shipTime).trim() !== '';
         const hasDispatchRec = item.dispatchRecord && !item.dispatchRecord.includes('同仁領貨') && !item.dispatchRecord.includes('出倉備寄') && !item.dispatchRecord.includes('待配');
@@ -21929,7 +21980,7 @@ Namis 妍之馨會員中心 敬上`;
       matchedLogs.push(Object.assign({}, item, { _resolvedOrderStatus: effectiveStatus }));
     });
 
-    // 補齊訂單管理中狀態已轉為「配送 / 到貨 / 收貨 / 退貨 / 取消」但尚未於物流表建列之訂單
+    
     (orderCache || []).forEach(ord => {
       const cOrderId = cleanId(ord.orderId);
       if (!cOrderId || seenOrderIdsInLogs.has(cOrderId)) return;
@@ -22106,7 +22157,7 @@ Namis 妍之馨會員中心 敬上`;
     renderLogisticsList();
   }
 
-  // 9. 物流編輯表單展開
+  
   function toggleLogisticsEdit(rowId) {
     const form = document.getElementById('logisticsAddFormContainer');
     const slot = document.getElementById(`form-slot-logistics-${rowId}`);
@@ -22154,7 +22205,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 10. 原位二階段刪除確認
+  
   function askInlineDeleteLogistics(rowId) {
     const zone = document.getElementById(`log-del-zone-${rowId}`);
     if (!zone) return;
@@ -22210,13 +22261,13 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-// ==========================================
-  // A4 電腦標籤貼紙批量列印引擎 (2x4 8格 · 98x67mm 對位)
-  // 上到下 1/4 為同一訂單：左半邊商品清單、右半邊出貨託運貼條
-  // ==========================================
+
+  
+  
+  
   let selectedA4OrderIds = new Set();
-  let currentA4Segment = 'ALL'; // 'ALL' | 'PICK' | 'SHIP'
-  let isA4FitMode = true;       // 手機端預設開啟鳥瞰縮放
+  let currentA4Segment = 'ALL'; 
+  let isA4FitMode = true;       
 
   function openA4StickersModal(singleOrderId = null) {
     const modal = document.getElementById('a4StickersModal');
@@ -22260,7 +22311,7 @@ Namis 妍之馨會員中心 敬上`;
     renderA4StickersPreview(availableOrders);
     modal.classList.add('active');
 
-    // 開啟後自動依螢幕寬度校準鳥瞰比例
+    
     setTimeout(applyA4ViewScale, 50);
   }
 
@@ -22269,7 +22320,7 @@ Namis 妍之馨會員中心 敬上`;
     if (modal) modal.classList.remove('active');
   }
 
-  // 賈伯斯分段切換：全部 / 撿貨區 / 出貨區
+  
   function switchA4OrderSegment(segKey) {
     currentA4Segment = segKey;
     updateA4SegmentUI();
@@ -22289,7 +22340,7 @@ Namis 妍之馨會員中心 敬上`;
     });
   }
 
-  // 切換整頁全覽 (Fit) vs 1:1 細節模式
+  
   function toggleA4ViewScale() {
     isA4FitMode = !isA4FitMode;
     const body = document.getElementById('a4StickersPreviewBody');
@@ -22312,7 +22363,7 @@ Namis 妍之馨會員中心 敬上`;
     applyA4ViewScale();
   }
 
-  // 動態精準計算螢幕與 A4 210mm (約794px) 的最佳比例
+  
   function applyA4ViewScale() {
     const body = document.getElementById('a4StickersPreviewBody');
     if (!body) return;
@@ -22330,12 +22381,12 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 手機端鳥瞰模式：依可用寬度計算 scale
+    
     const bodyWidth = body.clientWidth || window.innerWidth;
-    const targetA4Width = 794; // 210mm 像素標準值
+    const targetA4Width = 794; 
     const scale = Math.min(1, Math.max(0.35, (bodyWidth - 16) / targetA4Width));
 
-    const scaledHeight = 1123 * scale; // 297mm 像素標準高度 1123px
+    const scaledHeight = 1123 * scale; 
 
     wrappers.forEach(w => {
       w.style.transform = `scale(${scale})`;
@@ -22497,11 +22548,11 @@ Namis 妍之馨會員中心 敬上`;
     }
 
     body.innerHTML = pagesHtml;
-    // 渲染完成後套用縮放比例
+    
     setTimeout(applyA4ViewScale, 20);
   }
 
-  // 左半邊貼紙：商品清單 (移除下方冗餘訂單編號，回歸極簡純粹)
+  
   function generateA4LeftStickerHtml(order) {
     const items = order.items || [];
     const totalQty = order.totalQty || items.reduce((s, it) => s + (Number(it.buyQty) || 1), 0);
@@ -22571,11 +22622,11 @@ Namis 妍之馨會員中心 敬上`;
     `;
   }
 
-  // 右半邊貼紙：出貨資訊 (出貨編號回歸頂部 Header，TO 上方專注顯示訂單編號)
+  
   function generateA4RightStickerHtml(order) {
     const totalQty = order.totalQty || (order.items || []).reduce((s, it) => s + (Number(it.buyQty) || 1), 0);
     const outId = order.outId || ('OUT-' + Date.now());
-    if (!order.outId) order.outId = outId; // 💥 固化至訂單快取，確保掃碼時比對一致
+    if (!order.outId) order.outId = outId; 
     const qrData = `SHIP:${order.orderId}:${outId}`;
     const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=0&data=${encodeURIComponent(qrData)}`;
 
@@ -22751,17 +22802,17 @@ Namis 妍之馨會員中心 敬上`;
     if (modal) modal.classList.add('active');
   };
 
-  // ============================================================
-  // 分頁 7：經銷商管理、兩代組織族譜與四大銷售額演算法
-  // ============================================================
-  let distExpandedNodes = new Set(); // 記錄當前已點選展開圓頭的經銷商 ID
+  
+  
+  
+  let distExpandedNodes = new Set(); 
   let distSelfDebounceTimer = null;
 
   async function loadDistributorTab(forceReload = false) {
     const statusEl = document.getElementById('distRefreshStatus');
     if (statusEl) statusEl.innerHTML = '<i class="ph ph-circle-notch ph-spin"></i> 同步中...';
 
-    // 審核中或補件中經銷商自動展開「個人檔案」方便立即編輯補件；已通過審核則預設維持收合
+    
     const secProfile = document.getElementById('secDistSelfProfile');
     const iconProfile = document.getElementById('iconSecDistSelfProfile');
     const curAuditSt = getSessionAuditStatus();
@@ -22774,7 +22825,7 @@ Namis 妍之馨會員中心 敬上`;
       iconProfile.className = isAuditPending ? 'ph ph-caret-up' : 'ph ph-caret-down';
     }
 
-    // 確保 GAS 與 GitHub Pages 皆完整載入全體會員與訂單快取（避免剛登入時僅有單筆個人快取）
+    
     const isTab7Dirty = Boolean(typeof tabPaginationState !== 'undefined' && tabPaginationState.tab7 && tabPaginationState.tab7.dirty);
     const needFullMembers = forceReload || !isMemberLoaded || isTab7Dirty || (Array.isArray(memberCache) && memberCache.length <= 2);
     const needFullOrders = forceReload || !isOrderLoaded || isTab7Dirty;
@@ -22785,7 +22836,7 @@ Namis 妍之馨會員中心 敬上`;
     renderDistributorGenealogy();
     if (typeof updateDistPayoutBellUI === 'function') updateDistPayoutBellUI();
 
-    // 依目前選定模式（本月 / 年度 / 全部）初始化或重算五大獲利戰報，絕不強迫洗回月份
+    
     const distStartEl = document.getElementById('distStartDate');
     const distEndEl = document.getElementById('distEndDate');
     if (!distStartEl || !distEndEl || !distStartEl.value || !distEndEl.value) {
@@ -22802,24 +22853,24 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 🔒 總部權限鑑別：凡會員編號以「TW-NAMIS」開頭，均為妍之馨總部最高管理權限人員
+  
   function isHeadquartersUser() {
     const session = getActiveDistributorSession();
     const myId = String(session.memberId || '').trim().toUpperCase();
     return (myId.startsWith('TW-NAMIS') || myId === 'HQ' || myId === 'ADMIN' || session.isHQ === true);
   }
 
-  // ==========================================
-  // 🌟 微商血緣關係網核心引擎 (Genealogy / Bloodline Lineage Engine)
-  // 總部代表：精準等於 TW-NAMIS (上帝視角，通盤總覽所有資料)
-  // 各經銷商：僅看得到自己、底下各代經銷商，以及自身與底下延伸出去的會員名單、訂單與物流紀錄
-  // ==========================================
+  
+  
+  
+  
+  
   function getDistributorBloodline(targetDistId = null) {
     const session = getActiveDistributorSession();
     const myId = String(targetDistId || session.memberId || '').trim();
     const isHQ = isHeadquartersUser();
 
-    // 凡是 TW-NAMIS 開頭皆為總部同仁，擁有全域最高視野，不受血緣隔離限制
+    
     const myIdUpper = myId.toUpperCase();
     if (isHQ || myIdUpper.startsWith('TW-NAMIS') || myIdUpper === 'HQ' || myIdUpper === 'ADMIN') {
       const allIds = new Set((memberCache || []).map(m => String(m.memberId || '').trim()));
@@ -22847,7 +22898,7 @@ Namis 妍之馨會員中心 敬上`;
       return (mType === '經銷會員') || /^[A-Z]{2}-\d{2}-\d{4}-\d{3}$/.test(mId) || mId.startsWith('TW-NAMIS');
     };
 
-    // 1. 直推一代經銷商集合
+    
     const gen1DistIds = new Set();
     members.forEach(m => {
       const mId = String(m.memberId || '').trim();
@@ -22858,7 +22909,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 2. 推薦二代經銷商集合
+    
     const gen2DistIds = new Set();
     members.forEach(m => {
       const mId = String(m.memberId || '').trim();
@@ -22869,7 +22920,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 3. 收集「自己直屬之一般會員與 VIP 會員」（排除下線經銷商的會員）
+    
     const myDirectCustomerIds = new Set([myId]);
     members.forEach(m => {
       const mId = String(m.memberId || '').trim();
@@ -22880,10 +22931,10 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 會員頁可視名單：自己 + 一代經銷 + 二代經銷 + 自己的直屬一般/VIP會員
+    
     const memberPageVisibleIds = new Set([...downlineDistIds, ...myDirectCustomerIds]);
 
-    // 4. 存取權檢驗函式：訂單、物流、總覽追蹤僅管理「自己與直屬一般/VIP會員」
+    
     const hasAccess = (itemMemberId, itemReferrerId, itemName) => {
       const mId = String(itemMemberId || '').trim();
       const ref = String(itemReferrerId || '').trim();
@@ -22904,13 +22955,13 @@ Namis 妍之馨會員中心 敬上`;
     };
   }
 
-  // 1. 渲染自己的經銷商資訊（展開內容完整呈現經銷狀態・總部權限封印）
+  
   function renderDistributorSelfProfile() {
     let session = getActiveDistributorSession();
     let myId = String(session.memberId || '').trim();
     if (!myId) return;
 
-    // 💥 智慧對位修正：若當前 Session 還是舊的 MEM-，自動依 Email/電話在 memberCache 尋找真正的經銷會員
+    
     const isMemCustomer = /^(?:[A-Z]{2}-)?MEM-/i.test(myId);
     if (isMemCustomer && typeof memberCache !== 'undefined') {
       const realDist = (memberCache || []).find(m => {
@@ -22928,10 +22979,10 @@ Namis 妍之馨會員中心 敬上`;
       }
     }
 
-    // 自會員快取中撈取正牌經銷商最新資料
+    
     const me = (memberCache || []).find(m => String(m.memberId).trim() === myId) || session;
 
-    // 收合條直覺動態回填：姓名 ＆ 經銷商編號晶片（含公司申請序號）
+    
     const headerNameEl = document.getElementById('lblDistSelfHeaderName');
     const headerIdEl = document.getElementById('lblDistSelfHeaderId');
     const resolvedDisplayId = (me.memberId || myId) + getCompanySeqSuffix(me.memberId || myId);
@@ -22943,7 +22994,7 @@ Namis 妍之馨會員中心 敬上`;
       if (el) el.value = val || '-';
     };
 
-    // 封印四大欄位（不可編輯）
+    
     setDisabledVal('distSelfId', me.memberId);
     setDisabledVal('distSelfRegTime', me.registerTime || me.timestamp || '-');
     setDisabledVal('distSelfReferrer', me.lineId || me.referrerId || 'TW-NAMIS (總部)');
@@ -22953,7 +23004,7 @@ Namis 妍之馨會員中心 敬上`;
       : '審核通過日起算 1 年有效';
     setDisabledVal('distSelfExpiry', expiryDisplayStr);
 
-    // 可編輯欄位
+    
     const setEditableVal = (id, val) => {
       const el = document.getElementById(id);
       if (el && !el.matches(':focus')) el.value = val || '';
@@ -22965,17 +23016,17 @@ Namis 妍之馨會員中心 敬上`;
     setEditableVal('distSelfAddress', me.address);
     setEditableVal('distSelfBirthday', me.birthday);
 
-    // 回填銀行代碼與銀行帳號（輸入框還原純數字保留前導 0，寫入試算表時自動加（）與【】）
+    
     setEditableVal('distSelfBankCode', stripBankCodeBracketsUI(me.bankCode));
     setEditableVal('distSelfBankAccount', stripBankAccountBracketsUI(me.bankAccount));
 
-    // 回填存摺照片預覽（相容 bankUrl 與 bankPhotoUrls 雙欄位）
+    
     renderDistSelfBankPhotos(me.bankUrl || me.bankPhotoUrls || '');
 
-    // 回填修改歷程日誌 (K 欄)
+    
     renderGenericLogBox('distSelfLogView', me.memLog || '');
 
-    // 回填補件欄位與圖檔預覽（允許「審核中」、「補件中」與「有效」經銷商編輯補件，僅「失效」帳號封印）
+    
     const idTypeSel = document.getElementById('distSelfIdentityType');
     const resolvedSelfIdentity = (me.identityType && String(me.identityType).includes('公司')) ? '公司' : '個人';
     if (idTypeSel && !idTypeSel.matches(':focus')) {
@@ -23034,7 +23085,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     }
 
-    // 💥 經銷專頁展開內容：回填經銷狀態，並依總部權限執行封印
+    
     const distStatusSelect = document.getElementById('distSelfStatusSelect');
     const distStatusLockBadge = document.getElementById('badgeDistSelfStatusLock');
     const currentStatus = me.status || '審核中';
@@ -23044,7 +23095,7 @@ Namis 妍之馨會員中心 敬上`;
       const isHQ = isHeadquartersUser();
 
       if (isHQ) {
-        // 總部特權帳號登入：開放修改審核狀態
+        
         distStatusSelect.disabled = false;
         distStatusSelect.style.background = '#FFFFFF';
         distStatusSelect.style.cursor = 'pointer';
@@ -23055,7 +23106,7 @@ Namis 妍之馨會員中心 敬上`;
           distStatusLockBadge.style.background = '#ECFDF5';
         }
       } else {
-        // 普通經銷商本人：嚴格封印鎖定不可改
+        
         distStatusSelect.disabled = true;
         distStatusSelect.style.setProperty('background', 'var(--bg)', 'important');
         distStatusSelect.style.cursor = 'not-allowed';
@@ -23068,7 +23119,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     }
 
-    // 計算本人的四大銷售額
+    
     const mySales = calculateSalesForDistributor(myId);
     const fmtMoney = (n) => `NT$ ${Number(n || 0).toLocaleString()}`;
     const elThisM = document.getElementById('valDistSelfThisMonth');
@@ -23081,11 +23132,11 @@ Namis 妍之馨會員中心 敬上`;
     if (elThisY) elThisY.innerText = fmtMoney(mySales.thisYear);
     if (elLife) elLife.innerText = fmtMoney(mySales.lifetime);
 
-    // 💥 初始化並執行三代業績佔比精算
+    
     computeDistributorTierAnalysis(myId);
   }
 
-  // 經銷頁斜線日期畫面同步器
+  
   function syncDistDateDisplay() {
     const sInput = document.getElementById('distStartDate');
     const eInput = document.getElementById('distEndDate');
@@ -23173,7 +23224,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 三代業績（本人業績 vs 第一代總業績 vs 第二代總業績）及百分比佔比運算
+  
   function computeDistributorTierAnalysis(myId) {
     if (!myId) return;
     initDistDatePickers();
@@ -23186,8 +23237,8 @@ Namis 妍之馨會員中心 敬上`;
     const members = Array.isArray(memberCache) ? memberCache : [];
     const orders = Array.isArray(orderCache) ? orderCache : [];
 
-    // 1. 拆解組織層級架構
-    // 第一代經銷商集合
+    
+    
     const gen1Members = members.filter(m => {
       const ref = String(m.lineId || m.referrerId || '').trim();
       const isDist = String(m.memberType || '').trim() === '經銷會員' || String(m.memberId || '').startsWith('DIS-');
@@ -23195,7 +23246,7 @@ Namis 妍之馨會員中心 敬上`;
     });
     const gen1Ids = new Set(gen1Members.map(m => String(m.memberId).trim()));
 
-    // 第二代經銷商集合
+    
     const gen2Members = members.filter(m => {
       const ref = String(m.lineId || m.referrerId || '').trim();
       const isDist = String(m.memberType || '').trim() === '經銷會員' || String(m.memberId || '').startsWith('DIS-');
@@ -23203,11 +23254,11 @@ Namis 妍之馨會員中心 敬上`;
     });
     const gen2Ids = new Set(gen2Members.map(m => String(m.memberId).trim()));
 
-    // 第一代經銷商所屬直屬消費者群
+    
     const gen1CustomerIds = new Set();
-    // 第二代經銷商所屬直屬消費者群
+    
     const gen2CustomerIds = new Set();
-    // 本人直屬消費者群 (非經銷商)
+    
     const selfCustomerIds = new Set();
     selfCustomerIds.add(myId);
 
@@ -23223,7 +23274,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 2. 累計各層級業績
+    
     let selfSales = 0;
     let gen1Sales = 0;
     let gen2Sales = 0;
@@ -23257,14 +23308,14 @@ Namis 妍之馨會員中心 敬上`;
 
     const grandTotal = selfSales + gen1Sales + gen2Sales;
 
-    // 3. 計算百分比佔比 (精確到小數點第一位)
+    
     const selfPct = grandTotal > 0 ? ((selfSales / grandTotal) * 100).toFixed(1) : '0.0';
     const gen1Pct = grandTotal > 0 ? ((gen1Sales / grandTotal) * 100).toFixed(1) : '0.0';
     const gen2Pct = grandTotal > 0 ? ((gen2Sales / grandTotal) * 100).toFixed(1) : '0.0';
 
     const fmtMoney = (n) => `NT$ ${Number(n || 0).toLocaleString()}`;
 
-    // 4. 回填至畫面
+    
     const elGrandTotal = document.getElementById('valDistGrandTotalSales');
     const elSelf = document.getElementById('valDistTierSelf');
     const elGen1 = document.getElementById('valDistTierGen1');
@@ -23287,20 +23338,20 @@ Namis 妍之馨會員中心 敬上`;
     if (elGen1Pct) elGen1Pct.innerText = `${gen1Pct}%`;
     if (elGen2Pct) elGen2Pct.innerText = `${gen2Pct}%`;
 
-    // 堆疊長條寬度動態響應
+    
     if (barSelf) barSelf.style.width = `${selfPct}%`;
     if (barGen1) barGen1.style.width = `${gen1Pct}%`;
     if (barGen2) barGen2.style.width = `${gen2Pct}%`;
   }
 
-  // 2. 四大銷售額精算核心 (本月、上月、今年度、累積總額)
+  
   function calculateSalesForDistributor(distributorId) {
     if (!distributorId) return { thisMonth: 0, lastMonth: 0, thisYear: 0, lifetime: 0 };
 
     const cleanDistId = String(distributorId).trim();
     const orders = Array.isArray(orderCache) ? orderCache : [];
 
-    // 找出所有推薦人為該經銷商的會員（以及該經銷商自己的帳號）
+    
     const targetMemberIds = new Set();
     targetMemberIds.add(cleanDistId);
 
@@ -23313,7 +23364,7 @@ Namis 妍之馨會員中心 敬上`;
 
     const now = new Date();
     const curYear = now.getFullYear();
-    const curMonth = now.getMonth(); // 0-based
+    const curMonth = now.getMonth(); 
     const lastMonthYear = curMonth === 0 ? curYear - 1 : curYear;
     const lastMonth = curMonth === 0 ? 11 : curMonth - 1;
 
@@ -23327,7 +23378,7 @@ Namis 妍之馨會員中心 敬上`;
       return isNaN(n) ? 0 : n;
     };
 
-    // 🔒 經銷鐵律：僅採計已付款完成之訂單 (嚴格排除選購、下訂與取消)
+    
     const isPaidOrder = (st) => ['收款', '出貨', '配送', '到貨', '收貨'].includes(String(st || '').trim());
 
     orders.forEach(o => {
@@ -23336,7 +23387,7 @@ Namis 妍之馨會員中心 敬上`;
       const orderMemId = String(o.memberId || '').trim();
       const orderRef = String(o.referrerId || '').trim();
 
-      // 判定業績歸屬：購物人是該經銷商自身/其推薦客戶，或訂單明記推薦人為該經銷商
+      
       const isBelongsToDist = targetMemberIds.has(orderMemId) || (orderRef === cleanDistId);
       if (!isBelongsToDist) return;
 
@@ -23363,7 +23414,7 @@ Namis 妍之馨會員中心 敬上`;
     return { thisMonth, lastMonth: lastMonthSales, thisYear, lifetime };
   }
 
-  // 組織圖一代/二代過篩狀態（預設皆為開啟）
+  
   let distGenFilter = { gen1: true, gen2: true };
 
   function toggleDistGenFilter(genKey) {
@@ -23425,7 +23476,7 @@ Namis 妍之馨會員中心 敬上`;
     return (typeStr === '經銷會員') || /^[A-Z]{2}-\d{2}-\d{4}-\d{3}$/.test(idUp);
   }
 
-  // 計算單一經銷商底下的經銷會員（一代/二代）與消費會員（一般/VIP）人數（嚴格排除總部人員帳號）
+  
   function calculateOrgCountsForDistributor(distributorId) {
     const cleanDistId = String(distributorId || '').trim();
     if (!cleanDistId) return { gen1: 0, gen2: 0, normal: 0, vip: 0 };
@@ -23680,7 +23731,7 @@ Namis 妍之馨會員中心 敬上`;
 
     body.innerHTML = '';
 
-    // 1. 編號（含序號）、電話與狀態摘要條
+    
     var infoCard = document.createElement('div');
     infoCard.style.cssText = 'background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.6;';
     var statusColor = statusText === '有效' ? '#059669' : (statusText === '失效' ? '#DC2626' : '#D97706');
@@ -23692,7 +23743,7 @@ Namis 妍之馨會員中心 敬上`;
       + '<div>有效到期：<strong style="font-family:monospace; color:#7C3AED;">' + expDate + '</strong></div>';
     body.appendChild(infoCard);
 
-    // 2. 當日期區間營運數據卡片（同步經銷頁頂部選定之起訖日期區間）
+    
     var rangeCard = document.createElement('div');
     rangeCard.style.cssText = 'background:#FFFFFF; border:1.5px solid var(--accent-line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;';
     rangeCard.innerHTML = ''
@@ -23708,7 +23759,7 @@ Namis 妍之馨會員中心 敬上`;
       + '</div>';
     body.appendChild(rangeCard);
 
-    // 3. 四大銷售額單欄指標卡片
+    
     var salesGrid = document.createElement('div');
     salesGrid.className = 'dist-sales-grid';
     var salesItems = [
@@ -23732,7 +23783,7 @@ Namis 妍之馨會員中心 敬上`;
     }
     body.appendChild(salesGrid);
 
-    // 4. 該編號以下的一代、二代經銷名單與人數統計
+    
     var orgGrid = document.createElement('div');
     orgGrid.className = 'dist-sales-grid';
 
@@ -23842,9 +23893,9 @@ Namis 妍之馨會員中心 敬上`;
     return box;
   }
 
-  // 渲染由上到下樹狀組織圖：
-  // 1. 總部人員登入：頂層固定為「TW-NAMIS 妍之馨總部」（隱藏其他總部人員帳號 TW-NAMIS-xxx），遞迴展開全體所有代數經銷組織樹
-  // 2. 一般/公司經銷商登入：維持同代公司編號左右並排、各自展開直推一代與推薦二代組織樹
+  
+  
+  
   function renderDistributorGenealogy() {
     updateDistGenFilterUI();
     var session = getActiveDistributorSession();
@@ -23862,7 +23913,7 @@ Namis 妍之馨會員中心 敬上`;
     var members = Array.isArray(memberCache) ? memberCache : [];
     var isHqViewer = isHeadquartersUser();
 
-    // 加入時間早到晚排序（最左邊最早註冊，越往右越晚註冊）
+    
     var sortOldestFirst = function(a, b) {
       var ta = parseOrgJoinMs(a);
       var tb = parseOrgJoinMs(b);
@@ -23899,9 +23950,9 @@ Namis 妍之馨會員中心 敬上`;
 
     var totalVisibleDownlines = 0;
 
-    // ============================================================
-    // 模式 A：總部人員登入 -> 唯一頂層「TW-NAMIS 妍之馨總部」、隱藏其他總部人員、遞迴展開全部代數
-    // ============================================================
+    
+    
+    
     if (isHqViewer) {
       var hqRootRecord = members.find(function(m) {
         return String(m.memberId || '').trim().toUpperCase() === 'TW-NAMIS';
@@ -23911,7 +23962,7 @@ Namis 妍之馨會員中心 敬上`;
         status: '有效'
       };
 
-      // 僅萃取純經銷商（嚴格排除 TW-NAMIS-001~006 等其他總部人員帳號與 MEM- 一般/VIP會員）
+      
       var allPureDists = members.filter(function(m) {
         return isPureDistributorOrgRecord(m);
       });
@@ -23922,7 +23973,7 @@ Namis 妍之馨會員中心 敬上`;
         pureIdSet.add(String(d.memberId || '').trim().toUpperCase());
       });
 
-      // 建立父子索引：若推薦人為另一位純經銷商則掛在其底下（支援無限多代）；若為總部帳號或未指定則直掛於 TW-NAMIS 底下
+      
       var childrenByParent = {};
       childrenByParent['TW-NAMIS'] = [];
 
@@ -24048,9 +24099,9 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // ============================================================
-    // 模式 B：經銷商登入 -> 維持同代公司編號左右並排與各自兩代組織樹
-    // ============================================================
+    
+    
+    
     var meObj = members.find(function(m) { return String(m.memberId || '').trim() === myId; }) || {
       memberId: myId,
       memberName: session.memberName || '本人',
@@ -24225,9 +24276,9 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // ==========================================
-  // 經銷專頁存摺封面照片拍照/上傳狀態機
-  // ==========================================
+  
+  
+  
   let distSelfBankImagesWorkingArray = [];
 
   function renderDistSelfBankPhotos(existingUrlStr) {
@@ -24401,13 +24452,13 @@ Namis 妍之馨會員中心 敬上`;
     triggerDistSelfAutoSave();
   }
 
-  // ============================================================
-  // 經銷頁全套核心演算法：五大區塊收益戰報、5%營業稅切分、月份切換
-  // ============================================================
+  
+  
+  
   let distActiveYear = new Date().getFullYear();
-  let distActiveMonth = new Date().getMonth(); // 0-based
+  let distActiveMonth = new Date().getMonth(); 
 
-  var distStepGranularity = 'month'; // 'month' | 'year' | 'all'
+  var distStepGranularity = 'month'; 
 
   function stepDistMonth(delta) {
     if (distStepGranularity === 'year') {
@@ -24496,7 +24547,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 核心主運算引擎：當月獨立結算、公司+5%營業稅撥款、海外經銷商專屬封印
+  
   function computeComprehensiveProfitReport(myId, startDate, endDate) {
     if (!myId) return;
 
@@ -24511,11 +24562,11 @@ Namis 妍之馨會員中心 敬上`;
     };
     const fmtMoney = (n) => `NT$ ${Math.round(n || 0).toLocaleString()}`;
 
-    // 1. 判斷是否為海外經銷商 (非台灣 TW 國籍且非 TW- 開頭)
+    
     const myCountry = String(me.countryCode || session.countryCode || '').trim().toUpperCase();
     const isOverseasDistributor = (myCountry !== 'TW' && !myId.startsWith('TW-') && !isHeadquartersUser());
 
-    // 2. 判斷是否為公司法人申請人 (非自然人)
+    
     const isCompany = Boolean(
       (me && me.identityType && (me.identityType === '公司' || me.identityType.includes('公司') || me.identityType.includes('法人'))) ||
       (session && session.identityType && (session.identityType === '公司' || session.identityType.includes('公司') || session.identityType.includes('法人'))) ||
@@ -24525,7 +24576,7 @@ Namis 妍之馨會員中心 敬上`;
       (session && session.companyTitle && String(session.companyTitle).trim() !== '')
     );
 
-    // 經銷商身分檢驗
+    
     const isDistributor = (m) => {
       const type = String(m.memberType || '').trim();
       const id = String(m.memberId || '').trim().toUpperCase();
@@ -24533,7 +24584,7 @@ Namis 妍之馨會員中心 敬上`;
       return (type === '經銷會員') || /^[A-Z]{2}-\d{2}-\d{4}-\d{3}$/.test(id);
     };
 
-    // 本人帳號關聯
+    
     const mySelfAccountIds = new Set([myId]);
     const cleanMyPhone = session.phone ? String(session.phone).replace(/\D/g, '') : '';
     const cleanMyEmail = session.email ? String(session.email).trim().toLowerCase() : '';
@@ -24547,7 +24598,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 兩代組織名單界定
+    
     const gen1Members = members.filter(m => {
       const ref = String(m.lineId || m.referrerId || '').trim();
       return (ref === myId || mySelfAccountIds.has(ref)) && isDistributor(m) && !mySelfAccountIds.has(String(m.memberId).trim());
@@ -24560,7 +24611,7 @@ Namis 妍之馨會員中心 敬上`;
     });
     const gen2Ids = new Set(gen2Members.map(m => String(m.memberId).trim()));
 
-    // 3. 【營運盤點】：自己進貨賣貨賺差額（兩者本為含稅價，直接互減計算差額盈餘，100% 絕對不加 5% 營業稅）
+    
     const isPaidOrder = (st) => ['收款', '出貨', '配送', '到貨', '收貨'].includes(String(st || '').trim());
     let myCustomerOrdersAmt = 0;
 
@@ -24577,10 +24628,10 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    const wholesaleCost = myCustomerOrdersAmt * 0.5; // 進貨成本 (5折)
-    const retailGrossProfit = myCustomerOrdersAmt - wholesaleCost; // 零售毛利差額 (純含稅價互減，絕不乘 1.05)
+    const wholesaleCost = myCustomerOrdersAmt * 0.5; 
+    const retailGrossProfit = myCustomerOrdersAmt - wholesaleCost; 
 
-    // 4. 計算團隊業績輔助函式
+    
     const computeTeamWholesaleForMonth = (targetYear, targetMonth) => {
       const mStart = new Date(targetYear, targetMonth, 1);
       const mEnd = new Date(targetYear, targetMonth + 1, 0, 23, 59, 59);
@@ -24638,7 +24689,7 @@ Namis 妍之馨會員中心 敬上`;
         });
       }
 
-      // 當月推薦階梯 (0-2人: 8.8%, 3-4人: 11.8%, 5人以上: 13.8%)
+      
       let g1Ladder = 0.088;
       if (g1NewNum >= 5) g1Ladder = 0.138;
       else if (g1NewNum >= 3) g1Ladder = 0.118;
@@ -24660,10 +24711,10 @@ Namis 妍之馨會員中心 敬上`;
       };
     };
 
-    // 5. 計算當月推薦與補貨進度 (直推獎金與間接獎金區塊)
+    
     const curMonthStats = computeTeamWholesaleForMonth(distActiveYear, distActiveMonth);
 
-    // 圓餅圖與階梯標籤更新
+    
     let circleRateDisplay = isOverseasDistributor ? "0.0%" : "8.8%";
     let progressPercent = 0;
     let ladderIncentiveText = isOverseasDistributor 
@@ -24707,7 +24758,7 @@ Namis 妍之馨會員中心 敬上`;
     }
     if (ringText) ringText.textContent = circleRateDisplay;
 
-    // 6. 【撥款時程】：T-1 補貨獎金 ＋ T-2 推薦首購獎金
+    
     let mMinus1Year = distActiveYear, mMinus1Month = distActiveMonth - 1;
     if (mMinus1Month < 0) { mMinus1Month = 11; mMinus1Year -= 1; }
 
@@ -24720,21 +24771,21 @@ Namis 妍之馨會員中心 敬上`;
     const statsMinus2 = computeTeamWholesaleForMonth(mMinus2Year, mMinus2Month);
     const payoutReferralUntaxed = isOverseasDistributor ? 0 : statsMinus2.totalRefBonus;
 
-    // 撥款應領未稅總額
+    
     const scheduledPayoutUntaxed = payoutReferralUntaxed + payoutRestockUntaxed;
 
-    // 7. 💥 公司戶(+5%營業稅) 與 個人戶(-2.11%二代健保) 精算分流，上下區塊數值 100% 對齊
+    
     const bonusTaxAmount = (isCompany && !isOverseasDistributor) ? Math.round(scheduledPayoutUntaxed * 0.05) : 0;
     const nhiDeductionAmount = (!isCompany && !isOverseasDistributor) ? Math.round(scheduledPayoutUntaxed * 0.0211) : 0;
     const finalPayoutTotal = isOverseasDistributor
       ? 0
       : (isCompany ? (scheduledPayoutUntaxed + bonusTaxAmount) : Math.max(0, scheduledPayoutUntaxed - nhiDeductionAmount));
 
-    // 預估總淨收益 = 商城零售利潤 + 預計撥發獎金（與上方卡片及下方實領請款完全對齊）
+    
     const totalEstimatedEarnings = retailGrossProfit + finalPayoutTotal;
 
-    // 8. 賦值更新前端 UI 畫面
-    // (1) 收益總覽
+    
+    
     const elNetEarn = document.getElementById('statTotalNetEarnings');
     const elRetailProfit = document.getElementById('statRetailGrossProfit');
     const elPayoutNet = document.getElementById('statPayoutEstimatedNet');
@@ -24744,7 +24795,7 @@ Namis 妍之馨會員中心 敬上`;
       elPayoutNet.innerText = isOverseasDistributor ? "海外免結算 (NT$ 0)" : fmtMoney(finalPayoutTotal);
     }
 
-    // (2) 營運盤點
+    
     const elSelfCost = document.getElementById('statSelfWholesaleCost');
     const elCustSales = document.getElementById('statCustomerSalesRevenue');
     const elRealized = document.getElementById('statRealizedProfit');
@@ -24752,7 +24803,7 @@ Namis 妍之馨會員中心 敬上`;
     if (elCustSales) elCustSales.innerText = fmtMoney(myCustomerOrdersAmt);
     if (elRealized) elRealized.innerText = fmtMoney(retailGrossProfit);
 
-    // (3) 一代明細
+    
     const elG1Count = document.getElementById('statGen1NewCount');
     const elG1Incentive = document.getElementById('txtGen1LadderIncentive');
     const elG1FirstAmt = document.getElementById('statGen1FirstOrderAmt');
@@ -24773,7 +24824,7 @@ Namis 妍之馨會員中心 敬上`;
     if (elG1ReBonus) elG1ReBonus.innerText = fmtMoney(curMonthStats.g1ReBonus);
     if (elG1ReNet) elG1ReNet.innerText = fmtMoney(curMonthStats.g1ReBonus);
 
-    // (4) 二代明細
+    
     const elG2NewCount = document.getElementById('statGen2NewCount');
     const elG2FirstAmt = document.getElementById('statGen2FirstOrderAmt');
     const elG2RefBonus = document.getElementById('statGen2ReferralBonus');
@@ -24792,7 +24843,7 @@ Namis 妍之馨會員中心 敬上`;
     if (elG2ReBonus) elG2ReBonus.innerText = fmtMoney(curMonthStats.g2ReBonus);
     if (elG2ReNet) elG2ReNet.innerText = fmtMoney(curMonthStats.g2ReBonus);
 
-    // (5) 【撥款時程卡片 UI 精確對位 (截圖紅底處)】
+    
     const badgeIdTag = document.getElementById('badgeDistIdentityTag');
     if (badgeIdTag) {
       if (isOverseasDistributor) {
@@ -24824,7 +24875,7 @@ Namis 妍之馨會員中心 敬上`;
     if (elReSum) elReSum.innerText = fmtMoney(payoutRestockUntaxed);
     if (elUntaxed) elUntaxed.innerText = fmtMoney(scheduledPayoutUntaxed);
 
-    // 💥 公司戶僅顯示 5% 營業稅；個人戶僅顯示二代健保 2.11% 扣款
+    
     const rowTaxOrNhi = document.getElementById('rowPayoutTaxOrNhi');
     const lblTaxOrNhi = document.getElementById('lblPayoutTaxOrNhi');
     if (isOverseasDistributor) {
@@ -24833,20 +24884,20 @@ Namis 妍之馨會員中心 敬上`;
       if (elTax5) elTax5.innerText = '海外免計';
       if (elNetOrInv) elNetOrInv.innerText = '海外免提撥 (NT$ 0)';
     } else if (isCompany) {
-      // 公司申請人：僅顯示 +5% 營業稅，不顯示二代健保
+      
       if (lblTaxOrNhi) lblTaxOrNhi.innerText = '5% 營業稅：';
       if (rowTaxOrNhi) { rowTaxOrNhi.style.background = '#EFF6FF'; rowTaxOrNhi.style.color = '#1D4ED8'; }
       if (elTax5) elTax5.innerHTML = `+ ${fmtMoney(bonusTaxAmount)} <span style="font-size:11px; color:#2563EB; font-weight:normal;">(外加 5% 營業稅額)</span>`;
       if (elNetOrInv) elNetOrInv.innerHTML = `${fmtMoney(finalPayoutTotal)} <span style="font-size:12px; font-weight:normal; color:#475569;">(公司撥款含稅總額)</span>`;
     } else {
-      // 個人戶（自然人）：僅顯示二代健保 2.11% 扣款，不顯示 5% 營業稅
+      
       if (lblTaxOrNhi) lblTaxOrNhi.innerText = '二代健保 (2.11%)：';
       if (rowTaxOrNhi) { rowTaxOrNhi.style.background = '#FEF2F2'; rowTaxOrNhi.style.color = '#DC2626'; }
       if (elTax5) elTax5.innerHTML = `- ${fmtMoney(nhiDeductionAmount)} <span style="font-size:11px; color:#DC2626; font-weight:normal;">(代扣 2.11% 補充保費)</span>`;
       if (elNetOrInv) elNetOrInv.innerHTML = `${fmtMoney(finalPayoutTotal)} <span style="font-size:12px; font-weight:normal; color:#475569;">(扣除二代健保實領)</span>`;
     }
 
-    // 撥款說明抽屜
+    
     const instructionBox = document.getElementById('boxIdentityTaxInstruction');
     if (instructionBox) {
       if (isOverseasDistributor) {
@@ -24872,7 +24923,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // 4. 個人檔案編輯與儲存（一律先存入 localStorage 與樂觀 UI，唯有點擊下方儲存按鈕才寫入試算表）
+  
   const DIST_SELF_LOCAL_DRAFT_PREFIX = 'YCH_DIST_SELF_LOCAL_DRAFT_';
 
   function getDistSelfDraftStorageKey(memberId) {
@@ -25059,7 +25110,7 @@ Namis 妍之馨會員中心 敬上`;
       btn.innerHTML = '<i class="ph ph-circle-notch ph-spin" style="font-size:18px;"></i>';
     }
 
-    // 0ms 樂觀更新前端快取（沿用原編號與原有效日期，狀態即時切換為「審核中」並鎖定僅顯示經銷頁）
+    
     if (idx !== -1) {
       memberCache[idx] = {
         ...memberCache[idx],
@@ -25127,9 +25178,9 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // ============================================================
-  // 分頁 8：總部人員與動態頁籤權限管理 (Jobs 極簡線條單欄卡片)
-  // ============================================================
+  
+  
+  
   let tab8CurrentSeg = 'hq';
   let tab8NewHqPerms = { tab1: 'edit', tab2: 'edit', tab3: 'edit', tab4: 'edit', tab5: 'edit', tab6: 'edit', tab7: 'edit', tab8: 'edit', tab9: 'view' };
   let tab8OpenCardId = null;
@@ -25446,7 +25497,7 @@ Namis 妍之馨會員中心 敬上`;
     const myIdUpper = String(s.memberId || '').trim().toUpperCase();
     let syncCount = 0;
 
-    // 0ms 樂觀 UI：即時套用至快取中所有目標人員（主帳號 TW-NAMIS 絕對排除）
+    
     (memberCache || []).forEach(m => {
       const mIdUpper = String(m.memberId || '').trim().toUpperCase();
       if (mIdUpper === 'TW-NAMIS') return;
@@ -25520,9 +25571,9 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // ============================================================
-  // 會員頁右上角：資訊通知小鈴鐺引擎 (K 欄解析、滑動定位與已讀同步)
-  // ============================================================
+  
+  
+  
   function getScopedMembersForBell() {
     const bloodline = getDistributorBloodline();
     const members = Array.isArray(memberCache) ? memberCache : [];
@@ -25606,7 +25657,7 @@ Namis 妍之馨會員中心 敬上`;
     const scopedMembers = getScopedMembersForBell();
     const unreadList = [];
 
-    // 1. 解析「新增 / 修改」未讀通知（來自 K 欄）
+    
     scopedMembers.forEach(m => {
       const entries = parseMemberKLogs(m.memLog || '');
       if (entries.length === 0) return;
@@ -25639,7 +25690,7 @@ Namis 妍之馨會員中心 敬上`;
       }
     });
 
-    // 2. 解析「刪除」未讀通知（來自刪除事件佇列）
+    
     (memDeleteEventsCache || []).forEach(ev => {
       const readList = Array.isArray(ev.readBy) ? ev.readBy : [];
       if (readList.includes(myId)) return;
@@ -25681,7 +25732,7 @@ Namis 妍之馨會員中心 敬上`;
     var listEl = document.getElementById('memNotificationList');
     var unread = getUnreadMemberNotifications();
 
-    // 嚴格確保時間近到遠排序（最新在最上面）
+    
     unread.sort(function(a, b) {
       var diff = Number(b.timestampMs || 0) - Number(a.timestampMs || 0);
       if (diff !== 0) return diff;
@@ -25808,7 +25859,7 @@ Namis 妍之馨會員中心 敬上`;
     const dropdown = document.getElementById('memNotificationDropdown');
     if (dropdown) dropdown.classList.remove('active');
 
-    // 若搜尋或類型篩選有值，先重置確保目標會員卡片顯示在列表中
+    
     const kwEl = document.getElementById('filterMemberKeyword');
     const needResetFilter = (kwEl && kwEl.value.trim() !== '') || currentMemberTypeFilter !== '';
     if (needResetFilter) {
@@ -25817,7 +25868,7 @@ Namis 妍之馨會員中心 敬上`;
       renderMemberList();
     }
 
-    // 展開該會員卡片並平滑滑動至該筆資料（toggleMemEdit 內已串接 markMemberNotificationAsRead）
+    
     const card = document.getElementById(`mem-card-${rowId}`);
     if (card && !card.classList.contains('editing')) {
       toggleMemEdit(rowId);
@@ -25841,7 +25892,7 @@ Namis 妍之馨會員中心 敬上`;
     const opName = String(session.memberName || '').trim();
     if (!opId) return;
 
-    // 檢查是否確實有未讀更新，避免重複寫入多餘的已檢視紀錄
+    
     const unread = getUnreadMemberNotifications();
     const hasUnreadForTarget = unread.some(u => Number(u._rowId) === Number(rowId));
     if (!hasUnreadForTarget) return;
@@ -25852,7 +25903,7 @@ Namis 妍之馨會員中心 敬上`;
     const opTag = `${opId}_${opName || '經銷夥伴'}`;
     const readBlock = `[${nowStr} | ${opTag}] 已檢視更新通知`;
 
-    // 0ms 樂觀更新本地 memLog 與小鈴鐺紅色數字
+    
     const existingLog = String(target.memLog || '').trim();
     target.memLog = existingLog ? `${existingLog}\n\n${readBlock}` : readBlock;
     updateMemberBellNotifications();
@@ -25948,7 +25999,7 @@ Namis 妍之馨會員中心 敬上`;
     Promise.all(promises);
   }
 
-  // 跨裝置即時同步引擎（每 10 秒背景輪詢 + 視窗切換即時喚醒）
+  
   async function pollMemberUpdatesSilently() {
     const session = getActiveDistributorSession();
     if (!session || !session.memberId || isMemSyncingNow) return;
@@ -25969,7 +26020,7 @@ Namis 妍之馨會員中心 敬上`;
             showToast(`🔔 收到 ${newUnreadCount - prevUnreadCount} 筆會員資料更新通知`);
           }
 
-          // 若使用者未正在編輯會員表單，才背景重繪列表避免打斷輸入
+          
           const memForm = document.getElementById('memAddFormContainer');
           const isEditingMem = memForm && memForm.style.display !== 'none';
           const tab3 = document.getElementById('tab3');
@@ -25979,7 +26030,7 @@ Namis 妍之馨會員中心 敬上`;
         }
       }
     } catch (e) {
-      // 背景輪詢靜默容錯，不跳錯誤打擾操作
+      
     } finally {
       isMemSyncingNow = false;
     }
@@ -26031,7 +26082,7 @@ Namis 妍之馨會員中心 敬上`;
             isLogisticsLoaded = true;
           }
 
-          // 偵測跨裝置狀態變化（如他機掃碼轉出貨、轉配貨），給予輕量提示
+          
           let changedCount = 0;
           (orderCache || []).forEach(o => {
             const oldSt = prevStatusMap.get(String(o.orderId));
@@ -26040,7 +26091,7 @@ Namis 妍之馨會員中心 敬上`;
             }
           });
 
-          // 同步清理已不在「收款」狀態的撿貨佇列，並保留未打包品項的勾選狀態
+          
           const paidSet = new Set(
             (orderCache || [])
               .filter(o => String(o.status || '').trim() === '收款')
@@ -26048,7 +26099,7 @@ Namis 妍之馨會員中心 敬上`;
           );
           pickingOrdersQueue = (pickingOrdersQueue || []).filter(pq => paidSet.has(String(pq.orderId || '').trim()));
 
-          // 1. 物流頁（Tab 5）：即時重繪撿貨區、待配出貨區與歷史配貨清單
+          
           const logForm = document.getElementById('logisticsAddFormContainer');
           const isEditingLog = logForm && logForm.style.display !== 'none';
           if (!isEditingLog) {
@@ -26056,14 +26107,14 @@ Namis 妍之馨會員中心 敬上`;
             if (typeof renderLogisticsList === 'function') renderLogisticsList();
           }
 
-          // 2. 訂單頁（Tab 4）：若未正在展開編輯表單，即時重繪卡片與狀態徽章
+          
           const orderForm = document.getElementById('orderAddFormContainer');
           const isEditingOrder = orderForm && orderForm.style.display !== 'none';
           if (!isEditingOrder && typeof renderOrderList === 'function') {
             renderOrderList();
           }
 
-          // 3. 總覽頁（Tab 6）：若正在檢視儀表板，即時重算統計
+          
           const tab6 = document.getElementById('tab6');
           if (tab6 && tab6.classList.contains('active') && typeof computeAndRenderDashboard === 'function') {
             computeAndRenderDashboard();
@@ -26075,7 +26126,7 @@ Namis 妍之馨會員中心 敬上`;
         }
       }
     } catch (e) {
-      // 靜默容錯，不打擾現場作業
+      
     } finally {
       isOrderLogisticsSyncing = false;
     }
@@ -26095,9 +26146,9 @@ Namis 妍之馨會員中心 敬上`;
     startOrderLogisticsCrossDeviceSync();
   });
 
-  // ============================================================
-  // 產品費用表載入、進貨品名下拉選單 & 上架自動帶入台灣售價
-  // ============================================================
+  
+  
+  
   let productFeeNamesCache = [];
   let productFeeTwPriceMap = {};
 
@@ -26148,9 +26199,9 @@ Namis 妍之馨會員中心 敬上`;
     return matchedKey !== undefined ? productFeeTwPriceMap[matchedKey] : null;
   }
 
-  // ============================================================
-  // 進貨／上架照片：單張替換 & 0 秒樂觀即時同步至試算表儲存格
-  // ============================================================
+  
+  
+  
   let pendingReplaceImgTarget = { type: null, index: -1 };
 
   function triggerReplaceImage(type, index) {
@@ -26194,13 +26245,13 @@ Namis 妍之馨會員中心 敬上`;
     const statusEl = document.getElementById(type === 'mall' ? 'mallImgSyncStatus' : 'invImgSyncStatus');
     const arr = (type === 'mall') ? mallImageStateArray : invImageStateArray;
 
-    // 尚未建檔的新增表單：僅更新預覽，待按下儲存時一併建檔
+    
     if (!rowId) {
       if (statusEl) statusEl.innerText = `已選 ${arr.length} 張，儲存時自動上傳`;
       return;
     }
 
-    // 0ms 樂觀 UI：立即更新本地快取的圖片與卡片縮圖
+    
     const cacheList = (type === 'mall') ? mallCache : inventoryCache;
     const cacheIdx = (cacheList || []).findIndex(x => Number(x._rowId) === Number(rowId));
     if (cacheIdx !== -1) {
@@ -26256,14 +26307,14 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  // ============================================================
-  // 分頁 9：總部經銷商獎金撥款核算、7 欄明細表與銀行帳戶核對引擎
-  // ============================================================
+  
+  
+  
   let tab9ActiveYear = new Date().getFullYear();
   let tab9ActiveMonth = new Date().getMonth();
   let tab9StartDateObj = null;
   let tab9EndDateObj = null;
-  let tab9SortState = { key: 'bonus', dir: 'desc' }; // join | bonus | sales | rec
+  let tab9SortState = { key: 'bonus', dir: 'desc' }; 
   let tab9BonusFilter = { has: true, none: true };
   let tab9ExpandedIds = new Set();
 
@@ -26330,7 +26381,7 @@ Namis 妍之馨會員中心 敬上`;
     }
   }
 
-  var tab9StepGranularity = 'month'; // 'month' | 'year' | 'all'
+  var tab9StepGranularity = 'month'; 
 
   function stepTab9Month(delta) {
     if (tab9StepGranularity === 'year') {
@@ -26532,7 +26583,7 @@ Namis 妍之馨會員中心 敬上`;
     return dateObj.getFullYear() + '/' + String(dateObj.getMonth() + 1).padStart(2, '0');
   }
 
-  // 台灣國稅與健保規格：逐筆計算經銷商當期應撥款獎金（所選月份補貨獎金 ＋ 前一月份首購推薦獎金）
+  
   function computeDistributorBonusLedgerForPeriod(distMember, startDate, endDate) {
     const distId = String(distMember.memberId || '').trim();
     const members = Array.isArray(memberCache) ? memberCache : [];
@@ -26578,14 +26629,14 @@ Namis 妍之馨會員中心 敬上`;
       return gen1Ids.has(ref) && isDistId(m) && (mId !== distId);
     });
 
-    // 計算「所選月份 (selectedYm)」與「前一月份 (prevYm)」
+    
     const isMonthlyMode = (tab9StepGranularity === 'month');
     const selectedYm = tab9ActiveYear + '/' + String(tab9ActiveMonth + 1).padStart(2, '0');
     const prevYear = (tab9ActiveMonth === 0) ? (tab9ActiveYear - 1) : tab9ActiveYear;
     const prevMonth = (tab9ActiveMonth === 0) ? 11 : (tab9ActiveMonth - 1);
     const prevYm = prevYear + '/' + String(prevMonth + 1).padStart(2, '0');
 
-    // 依各年月 (yyyy/mm) 統計該月直推一代新加入人數，決定該月首購推薦階梯 (0-2人:8.8%, 3-4人:11.8%, 5人+:13.8%)
+    
     const gen1NewCountByYm = {};
     gen1Members.forEach(g1 => {
       const jd = parseOrderDateString(g1.registerTime || g1.timestamp);
@@ -26602,7 +26653,7 @@ Namis 妍之馨會員中心 敬上`;
       const childId = String(childMember.memberId || '').trim();
       const childDisplayName = String(childMember.memberName || childMember.name || childMember.companyOwner || childId).trim();
 
-      // 依時間由早到晚排序該經銷商所有已付款訂單，精準判定「首購」與「補貨」
+      
       const allChildPaidOrders = orders
         .filter(o => isPaidOrder(o.status) && (String(o.memberId || '').trim() === childId || String(o.referrerId || '').trim() === childId))
         .slice()
@@ -26617,7 +26668,7 @@ Namis 妍之馨會員中心 敬上`;
         const isFirst = firstEverOrderId ? (curOrdId === firstEverOrderId) : (idx === 0);
 
         if (isMonthlyMode) {
-          // 月結撥款雙月機制：所選月份 (selectedYm) 採計「補貨」、前一月份 (prevYm) 採計「首購」
+          
           if (isFirst) {
             if (ordYm !== prevYm) return;
           } else {
@@ -26668,9 +26719,9 @@ Namis 妍之馨會員中心 敬上`;
         : (isFirst ? 0.03 : 0.02);
 
       const grossSales = parseNum(ord.totalAmount);
-      // 購貨額（扣除5%營業稅）
+      
       const untaxedSales = Math.round(grossSales / 1.05);
-      // 依代數與首購／補貨對應獎金%數計算該列未稅獎金
+      
       const baseBonus = Math.round((untaxedSales * 0.5) * rate);
 
       return {
@@ -26704,7 +26755,7 @@ Namis 妍之馨會員中心 敬上`;
     const prevYmRateVal = getGen1FirstRateByYm(prevYm);
     const firstGen1RatePct = (prevYmRateVal * 100).toFixed(1).replace(/\.0$/, '') + '%';
 
-    // 累加所有明細列的未稅獎金為「未稅獎金總計」，再依公司戶(+5%稅)或個人戶(-2.11%二代健保)核算實領合計
+    
     const totalBase = rows.reduce((s, r) => s + r.baseBonus, 0);
     const totalTax5 = isCompany ? Math.round(totalBase * 0.05) : 0;
     const totalNhi211 = !isCompany ? Math.round(totalBase * 0.0211) : 0;
@@ -26743,7 +26794,7 @@ Namis 妍之馨會員中心 敬上`;
     const kw = (document.getElementById('filterTab9Keyword')?.value || '').trim().toLowerCase();
     const members = Array.isArray(memberCache) ? memberCache : [];
 
-    // 篩選出所有純經銷商（排除一般/VIP會員與所有總部人員帳號 TW-NAMIS / TW-NAMIS-xxx）
+    
     const distMembers = members.filter(m => {
       const id = String(m.memberId || '').trim();
       const idUpper = id.toUpperCase();
@@ -26812,7 +26863,7 @@ Namis 妍之馨會員中心 敬上`;
       return;
     }
 
-    // 依選定維度排序（加入時間同秒時依編號穩定排序）
+    
     visibleList.sort((a, b) => {
       const dir = (tab9SortState.dir === 'asc') ? 1 : -1;
       if (tab9SortState.key === 'join') {
@@ -26836,7 +26887,7 @@ Namis 妍之馨會員中心 敬上`;
       const expDate = m.distExpiry || m.vipExpiry || '常態有效';
       const statusText = m.status || '有效';
 
-      // 收合狀態累加說明摘要
+      
       const accSummary = ledger.rows.length > 0
         ? `推薦 ${fmtMoney(ledger.totalRecBonus)} ＋ 補貨 ${fmtMoney(ledger.totalRestockBonus)}`
         : '本期尚無獎金紀錄';
@@ -26848,7 +26899,7 @@ Namis 妍之馨會員中心 敬上`;
         ? 'cursor:pointer; user-select:none; border-color:#10B981; background:#F0FDF4;'
         : 'cursor:pointer; user-select:none; background:#FFFFFF;';
 
-      // 銀行圖片解析（不裁切原比例，放大至與區塊等寬）
+      
       const bankUrls = String(m.bankUrl || '').split('\n').map(u => u.trim()).filter(u => u.startsWith('http'));
       const bankImgsHtml = bankUrls.length > 0
         ? bankUrls.map(url => {
@@ -26858,7 +26909,7 @@ Namis 妍之馨會員中心 敬上`;
           }).join('')
         : '<span style="font-size:12px; color:var(--text-muted);">尚未上傳銀行存摺封面圖片</span>';
 
-      // 被撥款歷史紀錄清單
+      
       const payoutEntries = parseDistPayoutLogEntries(m.payoutLog || '');
       const payoutHistoryHtml = payoutEntries.length > 0
         ? payoutEntries.map(e => `
@@ -27113,7 +27164,7 @@ Namis 妍之馨會員中心 敬上`;
         }).join('')
       : '<div style="font-size:11px; color:#64748B; text-align:center; padding:10px 0;">尚未上傳銀行存摺封面圖片</div>';
 
-    // 每一張 A4 最多顯示 10 筆細項，超過 10 筆自動換下一頁，且每頁上下皆完整呈現姓名數據與匯款帳戶資訊圖片
+    
     const ROWS_PER_A4 = 10;
     const chunks = [];
     if (ledger.rows.length === 0) {
@@ -27351,7 +27402,7 @@ Namis 妍之馨會員中心 敬上`;
     const rawTarget = (targetZoom === undefined || targetZoom === null || isNaN(Number(targetZoom)))
       ? fitScale
       : Number(targetZoom);
-    // 最小縮小下限嚴格鎖定為一鍵滿寬比例 (fitScale)，絕不允許縮得比滿寬更小
+    
     const clamped = Math.max(fitScale, Math.min(maxScale, rawTarget));
 
     window._a4TruePreviewScale = clamped;
@@ -27501,7 +27552,7 @@ Namis 妍之馨會員中心 敬上`;
           const curDist = getTouchDistance(e.touches[0], e.touches[1]);
           const fitFloor = window._a4FitWidthScale || computeExactA4FitScale();
           const maxCeil = Math.max(2.5, fitFloor * 2.5);
-          // 雙指捏合縮小的最小下限嚴格鎖定為一鍵滿寬比例 (fitFloor)
+          
           const nextScale = Math.max(fitFloor, Math.min(maxCeil, pinchStartScale * (curDist / pinchStartDist)));
           const rect = scrollWrap.getBoundingClientRect();
           const screenMidX = ((e.touches[0].clientX + e.touches[1].clientX) / 2) - rect.left;
@@ -27650,7 +27701,7 @@ Namis 妍之馨會員中心 敬上`;
       offscreenHost.appendChild(clonedArea);
       document.body.appendChild(offscreenHost);
 
-      // 分批轉換 Google Drive 外部圖檔並快取，確保多頁批量匯出時存摺與簽名完整顯示且不塞車
+      
       if (!window._pdfImgBase64Cache) window._pdfImgBase64Cache = {};
       const remoteImgs = Array.from(clonedArea.querySelectorAll('img')).filter(function(img) {
         const src = String(img.getAttribute('src') || '').trim();
